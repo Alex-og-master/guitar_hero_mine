@@ -14,7 +14,8 @@ export async function pedirPermiso() {
 }
 
 export function crearContexto() {
-  return new AudioContext({ latencyHint: 'interactive', sampleRate: 48000 });
+  // Sin forzar la frecuencia: Firefox falla si el contexto y la entrada no van a la misma.
+  return new AudioContext({ latencyHint: 'interactive' });
 }
 
 /**

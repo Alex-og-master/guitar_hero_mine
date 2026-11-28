@@ -222,7 +222,8 @@ async function conectar() {
     await abrir();
     $('conectar').textContent = 'Reconectar';
   } catch (e) {
-    estado(e.name === 'NotAllowedError' ? 'Sin permiso para usar la entrada de audio' : 'Error: ' + e.message, false);
+    estado(e.name === 'NotAllowedError' ? 'Sin permiso para usar la entrada de audio' : `Error (${e.name}): ${e.message}`, false);
+    console.error(e);
   }
 }
 
