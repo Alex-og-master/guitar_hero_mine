@@ -1,5 +1,6 @@
 // Abre la interfaz de audio y entrega la señal de un solo canal (la guitarra).
-// La Scarlett Solo manda la entrada 1 (micro) por el canal izquierdo y la entrada 2 (guitarra) por el derecho.
+// La Scarlett Solo 4.ª gen manda la entrada 1 (jack del frontal: guitarra) por el canal izquierdo
+// y la entrada 2 (XLR de atrás: micro) por el derecho.
 
 export async function listarEntradas() {
   const dispositivos = await navigator.mediaDevices.enumerateDevices();
@@ -21,7 +22,7 @@ export function crearContexto() {
  * @param {{ deviceId?: string, canal?: 'izquierdo'|'derecho'|'mezcla' }} opciones
  * @returns {Promise<{ salida: AudioNode, stream: MediaStream, canales: number, cerrar: () => void }>}
  */
-export async function abrirEntrada(ctx, { deviceId, canal = 'derecho' } = {}) {
+export async function abrirEntrada(ctx, { deviceId, canal = 'izquierdo' } = {}) {
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: {
       deviceId: deviceId ? { exact: deviceId } : undefined,

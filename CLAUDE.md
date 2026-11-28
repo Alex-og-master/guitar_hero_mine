@@ -5,7 +5,7 @@ Proyecto aparte: **no se cruza con otros proyectos** (ni Clawdy, ni el mar evolu
 
 ## Equipo
 - Guitarra: Donner DST-152 (HSS: humbucker en el puente, dos single en medio y mástil, división de bobinas). Pastillas pasivas.
-- Interfaz: Focusrite Scarlett Solo 4.ª gen. **La guitarra va en la entrada 2 (jack, botón INST)**; la entrada 1 es XLR para micro. En el navegador la entrada 2 llega como **canal derecho** de un stream estéreo.
+- Interfaz: Focusrite Scarlett Solo 4.ª gen. **La guitarra va en la entrada 1 (jack del frontal, botón INST)**; la entrada 2 es el XLR de micro de la parte de atrás. En el navegador la entrada 1 llega como **canal izquierdo** de un stream estéreo (Windows la llama «Analogue 1 + 2 (Focusrite USB Audio)»).
 - Cascos a la salida de auriculares de la Scarlett.
 - Ordenador: PC con Windows (driver Focusrite + Focusrite Control 2).
 

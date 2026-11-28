@@ -2,7 +2,7 @@
 
 ## 1. Conectar
 - USB: el cable de la caja, de la Scarlett a un puerto del PC (mejor directo que en un hub). No necesita enchufe.
-- Guitarra: a la **entrada 2** (la de jack) y pulsa **INST**.
+- Guitarra: a la **entrada 1**, el jack del frontal, y pulsa **INST**. (La entrada 2 es el conector XLR de atrás, para micro.)
 - Cascos: a la salida de auriculares de la Scarlett (si son de clavija pequeña, adaptador de 3,5 mm hembra a 6,3 mm macho). Volumen de cascos bajado al enchufar.
 
 ## 2. Instalar el software
@@ -21,7 +21,7 @@
 4. Haz lo mismo en la salida (48000 Hz, sin mejoras). Que entrada y salida vayan a la misma frecuencia evita chasquidos.
 
 ## 4. Ganancia
-- Toca fuerte y sube la ganancia de la entrada 2 hasta que el aro se quede **verde**, sin llegar a rojo.
+- Toca fuerte y sube la ganancia de la entrada 1 hasta que el aro se quede **verde**, sin llegar a rojo.
 - Si suena flojo en los cascos, sube los cascos, no la ganancia.
 
 ## 5. Oírte sin retraso
@@ -30,13 +30,13 @@
 
 ## 6. Probar en el banco de pruebas
 1. Abre https://alex-og-master.github.io/guitar_hero_mine/ en Chrome o Edge.
-2. Dale a «Conectar», acepta el permiso del micrófono y elige «Scarlett Solo».
-3. Canal: **derecho (entrada 2)**.
+2. Dale a «Conectar», acepta el permiso del micrófono y elige «Analogue 1 + 2 (Focusrite USB Audio)».
+3. Canal: **izquierdo (entrada 1)**.
 4. Toca: el medidor se mueve y el afinador te dice la nota.
 5. Mira la latencia. Por debajo de ~20 ms se toca bien; por encima de ~30 ms se nota.
 
 ## Si algo falla
 - **No sale la Scarlett en la lista**: recarga la página después de aceptar el permiso.
-- **El medidor no se mueve**: mira que el canal sea el derecho y que INST esté pulsado.
+- **El medidor no se mueve**: mira que el canal sea el izquierdo y que INST esté pulsado.
 - **Chasquidos**: entrada y salida a 48000 Hz y otras apps de audio cerradas.
 - **Se oye doble**: apaga Direct Monitor mientras usas el ampli del navegador.

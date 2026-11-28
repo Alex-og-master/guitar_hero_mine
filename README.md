@@ -14,7 +14,7 @@ Mi estudio de guitarra en el navegador: ampli y pedales propios, grabador y una 
 4. Modo reto para aprender el mástil
 
 ## Equipo
-Donner DST-152 → Focusrite Scarlett Solo (entrada 2, INST) → PC con Windows → cascos en la Scarlett.
+Donner DST-152 → Focusrite Scarlett Solo (entrada 1, INST) → PC con Windows → cascos en la Scarlett.
 
 Configuración de la Scarlett: [docs/configurar-scarlett-windows.md](docs/configurar-scarlett-windows.md)
 
