@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23f0a636%22 stroke=%22%231d1712%22 stroke-width=%223%22/%3E%3Cpath d=%22M16 6v16%22 stroke=%22%231d1712%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<title>Estudio de guitarra · Banco de pruebas</title>
+<style>
+  :root {
+    --fondo: #1d1712;
+    --madera: #2a211a;
+    --papel: #efe6d4;
+    --tinta: #1d1712;
+    --ambar: #f0a636;
+    --verde: #7fbf6a;
+    --rojo: #e0533d;
+    --gris: #8a7e6d;
+    --borde: 2px solid var(--tinta);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 3px, transparent 3px 11px),
+      radial-gradient(ellipse at top, #3a2c20, var(--fondo) 70%);
+    color: var(--papel);
+    font: 16px/1.45 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  header { padding: 28px 24px 8px; max-width: 980px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: .5px; }
+  h1 small { display: block; font: 600 12px/1.2 ui-monospace, Consolas, monospace; letter-spacing: 3px; text-transform: uppercase; color: var(--ambar); margin-bottom: 6px; }
+  header p { margin: 6px 0 0; color: #cbbfa8; max-width: 60ch; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 16px 24px 48px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .tarjeta {
+    background: var(--papel); color: var(--tinta);
+    border: var(--borde); border-radius: 6px;
+    box-shadow: 5px 5px 0 #000a;
+    padding: 18px;
+    position: relative;
+  }
+  .tarjeta h2 { margin: 0 0 12px; font-size: 13px; font-family: ui-monospace, Consolas, monospace; letter-spacing: 2px; text-transform: uppercase; }
+  .tarjeta h2::before { content: attr(data-n); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border: var(--borde); border-radius: 50%; font-size: 11px; }
+  .ancho { grid-column: 1 / -1; }
+
+  button, select {
+    font: inherit; font-size: 15px; color: var(--tinta);
+    background: #fffaf0; border: var(--borde); border-radius: 4px;
+    padding: 8px 14px; cursor: pointer; box-shadow: 2px 2px 0 var(--tinta);
+  }
+  button:active { transform: translate(2px, 2px); box-shadow: none; }
+  button.principal { background: var(--ambar); font-weight: 700; }
+  button:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
+  select { width: 100%; }
+  label { display: block; font-size: 14px; margin: 10px 0 4px; }
+  .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .canales label { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border: var(--borde); border-radius: 4px; background: #fffaf0; cursor: pointer; }
+  .canales input { accent-color: var(--tinta); }
+  .nota-ayuda { font-size: 13px; color: #5a4e40; margin: 8px 0 0; }
+  .aviso { background: #fff1c9; border: 1.5px dashed var(--tinta); padding: 8px 10px; border-radius: 4px; font-size: 13px; margin-top: 10px; }
+  .estado { font-family: ui-monospace, Consolas, monospace; font-size: 13px; margin-top: 10px; }
+  .estado.ok::before { content: "● "; color: var(--verde); }
+  .estado.mal::before { content: "● "; color: var(--rojo); }
+
+  /* Medidor */
+  .vu { height: 34px; border: var(--borde); border-radius: 4px; background: #1d1712; position: relative; overflow: hidden; }
+  .vu .barra { position: absolute; inset: 0; background: linear-gradient(90deg, var(--verde) 0 70%, var(--ambar) 70% 90%, var(--rojo) 90%); clip-path: inset(0 100% 0 0); transition: clip-path .05s linear; }
+  .vu .pico { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--papel); left: 0%; }
+  .vu .marcas { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #0006 calc(10% - 1px) 10%); }
+  .escala { display: flex; justify-content: space-between; font: 11px ui-monospace, Consolas, monospace; color: #5a4e40; margin-top: 4px; }
+  .saturado { display: inline-block; margin-top: 8px; padding: 2px 8px; border: var(--borde); border-radius: 3px; font: 700 12px ui-monospace, Consolas, monospace; background: #fffaf0; }
+  .saturado.on { background: var(--rojo); color: #fff; }
+  canvas.onda { width: 100%; height: 70px; border: var(--borde); border-radius: 4px; background: #1d1712; margin-top: 12px; display: block; }
+
+  /* Afinador */
+  .afinador { text-align: center; }
+  .afinador .nota { font-size: 76px; font-weight: 700; line-height: 1; min-height: 76px; }
+  .afinador .nota sub { font-size: 24px; font-weight: 400; }
+  .afinador .hz { font: 13px ui-monospace, Consolas, monospace; color: #5a4e40; min-height: 18px; }
+  .dial { position: relative; height: 46px; margin: 14px 4px 6px; border-bottom: var(--borde); }
+  .dial .tick { position: absolute; bottom: 0; width: 2px; background: var(--tinta); }
+  .dial .aguja { position: absolute; bottom: 0; left: 50%; width: 4px; height: 44px; margin-left: -2px; background: var(--rojo); border-radius: 2px; transition: left .12s ease-out, background .2s; }
+  .dial .aguja.afinada { background: var(--verde); }
+  .afinador .cuerda { font-size: 15px; min-height: 22px; }
+  .etiquetas-dial { display: flex; justify-content: space-between; font: 11px ui-monospace, Consolas, monospace; color: #5a4e40; }
+
+  /* Latencia */
+  .latencia .grande { font-size: 44px; font-weight: 700; line-height: 1; }
+  .latencia .grande span { font-size: 18px; font-weight: 400; }
+  .latencia dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font: 13px ui-monospace, Consolas, monospace; margin: 12px 0 0; }
+  .latencia dd { margin: 0; text-align: right; }
+  .veredicto { margin-top: 10px; font-size: 14px; }
+
+  /* Escucha */
+  input[type=range] { width: 100%; accent-color: var(--tinta); }
+  .interruptor { display: flex; align-items: center; gap: 10px; }
+  .interruptor button[aria-pressed=true] { background: var(--verde); }
+
+  footer { max-width: 980px; margin: 0 auto; padding: 0 24px 32px; color: #a89b85; font-size: 13px; }
+  footer a { color: var(--ambar); }
+</style>
+</head>
+<body>
+<header>
+  <h1><small>Estudio de guitarra · v0</small>Banco de pruebas</h1>
+  <p>Comprueba que la guitarra llega bien al ordenador antes de construir el ampli: entrada, nivel, afinación y latencia.</p>
+</header>
+
+<main>
+  <section class="tarjeta">
+    <h2 data-n="1">Entrada</h2>
+    <button id="conectar" class="principal">Conectar</button>
+    <label for="dispositivo">Interfaz</label>
+    <select id="dispositivo" disabled><option>Primero dale a «Conectar»</option></select>
+    <label>Canal de la guitarra</label>
+    <div class="fila canales">
+      <label><input type="radio" name="canal" value="izquierdo"> Izq. (entrada 1)</label>
+      <label><input type="radio" name="canal" value="derecho" checked> Der. (entrada 2)</label>
+      <label><input type="radio" name="canal" value="mezcla"> Los dos</label>
+    </div>
+    <p class="nota-ayuda">En la Scarlett Solo la guitarra va en la <b>entrada 2</b> (jack, con INST pulsado), que llega por el canal derecho. Sin interfaz, elige «Los dos» y prueba con el micro del portátil.</p>
+    <div id="estado" class="estado">Sin conectar</div>
+  </section>
+
+  <section class="tarjeta">
+    <h2 data-n="2">Nivel</h2>
+    <div class="vu"><div class="barra" id="barra"></div><div class="marcas"></div><div class="pico" id="pico"></div></div>
+    <div class="escala"><span>−60</span><span>−40</span><span>−20</span><span>−6</span><span>0 dB</span></div>
+    <span class="saturado" id="saturado">SATURA</span>
+    <canvas class="onda" id="onda" width="600" height="140"></canvas>
+    <p class="nota-ayuda">Toca fuerte: el pico debería quedarse en la zona ámbar. Si se enciende <b>SATURA</b>, baja la ganancia de la Scarlett.</p>
+  </section>
+
+  <section class="tarjeta afinador">
+    <h2 data-n="3">Afinador</h2>
+    <div class="nota" id="nota">—</div>
+    <div class="hz" id="hz"></div>
+    <div class="dial" id="dial"><div class="aguja" id="aguja"></div></div>
+    <div class="etiquetas-dial"><span>−50</span><span>bemol</span><span>0</span><span>sostenido</span><span>+50</span></div>
+    <div class="cuerda" id="cuerda"></div>
+  </section>
+
+  <section class="tarjeta latencia">
+    <h2 data-n="4">Latencia</h2>
+    <div class="grande" id="latTotal">— <span>ms</span></div>
+    <dl>
+      <dt>Entrada</dt><dd id="latEntrada">—</dd>
+      <dt>Proceso</dt><dd id="latBase">—</dd>
+      <dt>Salida</dt><dd id="latSalida">—</dd>
+      <dt>Frecuencia</dt><dd id="latFs">—</dd>
+    </dl>
+    <div class="veredicto" id="veredicto">El tiempo que pasa entre pulsar la cuerda y oírla por el navegador.</div>
+    <p class="nota-ayuda">Es lo que dice el navegador; la real suele ser algo mayor. La mediremos de verdad con el grabador.</p>
+  </section>
+
+  <section class="tarjeta ancho">
+    <h2 data-n="5">Escucharte por el navegador</h2>
+    <div class="interruptor">
+      <button id="escuchar" aria-pressed="false" disabled>Escuchar: apagado</button>
+      <div style="flex:1">
+        <label for="volumen" style="margin-top:0">Volumen</label>
+        <input id="volumen" type="range" min="0" max="1" step="0.01" value="0.6">
+      </div>
+    </div>
+    <div class="aviso">Así oyes la guitarra después de pasar por el ordenador, como la oirás con nuestro ampli. Si tienes <b>Direct Monitor</b> encendido en la Scarlett, apágalo para no oírte doble. Si notas el retraso, ese es el número de la tarjeta 4.</div>
+  </section>
+</main>
+
+<footer>Configurar la Scarlett en Windows: <a href="https://github.com/Alex-og-master/estudio-guitarra/blob/main/docs/configurar-scarlett-windows.md">guía paso a paso</a>.</footer>
+
+<script type="module">
+import { listarEntradas, pedirPermiso, crearContexto, abrirEntrada, latenciaEstimada } from './src/nucleo/entrada.js';
+import { detectarFrecuencia } from './src/nucleo/afinador.js';
+import { frecuenciaANota, cuerdaMasCercana, midiAFrecuencia } from './src/nucleo/notas.js';
+
+const $ = (id) => document.getElementById(id);
+let ctx, entrada, analizador, monitor;
+let picoDb = -60, picoHasta = 0, saturaHasta = 0;
+let suavizado = null;
+
+// Marcas del dial del afinador
+for (let c = -50; c <= 50; c += 10) {
+  const t = document.createElement('div');
+  t.className = 'tick';
+  t.style.left = `calc(${(c + 50)}% - 1px)`;
+  t.style.height = c === 0 ? '30px' : c % 50 === 0 ? '20px' : '12px';
+  $('dial').appendChild(t);
+}
+
+function estado(texto, ok) {
+  $('estado').textContent = texto;
+  $('estado').className = 'estado ' + (ok === undefined ? '' : ok ? 'ok' : 'mal');
+}
+
+async function rellenarDispositivos() {
+  const lista = await listarEntradas();
+  const sel = $('dispositivo');
+  const anterior = sel.value;
+  sel.innerHTML = '';
+  for (const d of lista) {
+    const o = document.createElement('option');
+    o.value = d.deviceId;
+    o.textContent = d.label || 'Entrada sin nombre';
+    sel.appendChild(o);
+  }
+  const scarlett = lista.find((d) => /scarlett|focusrite/i.test(d.label));
+  if (lista.some((d) => d.deviceId === anterior)) sel.value = anterior;
+  else if (scarlett) sel.value = scarlett.deviceId;
+  sel.disabled = lista.length === 0;
+  return scarlett;
+}
+
+async function conectar() {
+  try {
+    if (!ctx) ctx = crearContexto();
+    await ctx.resume();
+    if (!entrada) {
+      await pedirPermiso();
+      const scarlett = await rellenarDispositivos();
+      if (!scarlett) estado('No veo la Scarlett: elige la entrada a mano', false);
+    }
+    await abrir();
+    $('conectar').textContent = 'Reconectar';
+  } catch (e) {
+    estado(e.name === 'NotAllowedError' ? 'Sin permiso para usar la entrada de audio' : 'Error: ' + e.message, false);
+  }
+}
+
+async function abrir() {
+  if (entrada) entrada.cerrar();
+  const canal = document.querySelector('input[name=canal]:checked').value;
+  entrada = await abrirEntrada(ctx, { deviceId: $('dispositivo').value || undefined, canal });
+
+  analizador = ctx.createAnalyser();
+  analizador.fftSize = 4096;
+  entrada.salida.connect(analizador);
+
+  monitor = ctx.createGain();
+  monitor.gain.value = 0;
+  entrada.salida.connect(monitor).connect(ctx.destination);
+  ponerEscucha($('escuchar').getAttribute('aria-pressed') === 'true');
+  $('escuchar').disabled = false;
+
+  const nombre = $('dispositivo').selectedOptions[0]?.textContent ?? 'entrada';
+  const aviso = entrada.canales < 2 && canal !== 'mezcla' ? ' · ojo: llega en mono, no se puede separar el canal' : '';
+  estado(`Conectado a ${nombre} · ${entrada.canales} canales${aviso}`, entrada.canales >= 2 || canal === 'mezcla');
+  pintarLatencia();
+}
+
+function ponerEscucha(on) {
+  const b = $('escuchar');
+  b.setAttribute('aria-pressed', on);
+  b.textContent = on ? 'Escuchar: encendido' : 'Escuchar: apagado';
+  if (monitor) monitor.gain.setTargetAtTime(on ? +$('volumen').value : 0, ctx.currentTime, 0.02);
+}
+
+function pintarLatencia() {
+  if (!ctx || !entrada) return;
+  const l = latenciaEstimada(ctx, entrada.stream);
+  const f = (x) => x.toFixed(1) + ' ms';
+  $('latTotal').innerHTML = `${l.total.toFixed(0)} <span>ms</span>`;
+  $('latEntrada').textContent = f(l.entrada);
+  $('latBase').textContent = f(l.base);
+  $('latSalida').textContent = f(l.salida);
+  $('latFs').textContent = (ctx.sampleRate / 1000).toFixed(1) + ' kHz';
+  $('veredicto').textContent =
+    l.total < 20 ? '✔ Buena para tocar con el ampli del navegador.'
+    : l.total < 30 ? '≈ Se puede tocar, pero se nota un poco.'
+    : '✖ Demasiada: mira la guía (48 kHz, sin mejoras) o usa Direct Monitor.';
+}
+
+// Bucle de dibujo
+const buf = new Float32Array(4096);
+const lienzo = $('onda'), g = lienzo.getContext('2d');
+let ultimaLatencia = 0;
+
+function bucle(t) {
+  requestAnimationFrame(bucle);
+  if (!analizador) return;
+  analizador.getFloatTimeDomainData(buf);
+
+  // Nivel
+  let suma = 0, maxAbs = 0;
+  for (let i = 0; i < buf.length; i++) { const v = buf[i]; suma += v * v; if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v); }
+  const rmsDb = 20 * Math.log10(Math.sqrt(suma / buf.length) || 1e-9);
+  const pDb = 20 * Math.log10(maxAbs || 1e-9);
+  const pos = (db) => Math.max(0, Math.min(100, ((db + 60) / 60) * 100));
+  $('barra').style.clipPath = `inset(0 ${100 - pos(rmsDb)}% 0 0)`;
+  if (pDb > picoDb || t > picoHasta) { picoDb = pDb; picoHasta = t + 1200; }
+  $('pico').style.left = `calc(${pos(picoDb)}% - 2px)`;
+  if (maxAbs > 0.98) saturaHasta = t + 1500;
+  $('saturado').classList.toggle('on', t < saturaHasta);
+
+  // Onda
+  g.fillStyle = '#1d1712'; g.fillRect(0, 0, lienzo.width, lienzo.height);
+  g.strokeStyle = '#f0a636'; g.lineWidth = 2; g.beginPath();
+  const paso = Math.floor(buf.length / lienzo.width);
+  for (let x = 0; x < lienzo.width; x++) {
+    const y = lienzo.height / 2 - buf[x * paso] * lienzo.height * 0.45;
+    x ? g.lineTo(x, y) : g.moveTo(x, y);
+  }
+  g.stroke();
+
+  // Afinador
+  const r = detectarFrecuencia(buf, ctx.sampleRate);
+  if (r) {
+    suavizado = suavizado && Math.abs(Math.log2(r.frecuencia / suavizado)) < 0.05
+      ? suavizado * 0.8 + r.frecuencia * 0.2 : r.frecuencia;
+    const n = frecuenciaANota(suavizado);
+    $('nota').innerHTML = `${n.nombre}<sub>${n.octava}</sub>`;
+    $('hz').textContent = `${suavizado.toFixed(1)} Hz · ${n.cents > 0 ? '+' : ''}${n.cents} cents`;
+    const aguja = $('aguja');
+    aguja.style.left = (50 + Math.max(-50, Math.min(50, n.cents))) + '%';
+    aguja.classList.toggle('afinada', Math.abs(n.cents) <= 5);
+    const c = cuerdaMasCercana(n.midi);
+    const centsCuerda = Math.round(1200 * Math.log2(suavizado / midiAFrecuencia(c.midi)));
+    $('cuerda').textContent = Math.abs(centsCuerda) < 150
+      ? `Cuerda ${c.nombre}: ${Math.abs(centsCuerda) <= 5 ? 'afinada ✔' : centsCuerda < 0 ? 'aprieta (sube) ↑' : 'afloja (baja) ↓'}`
+      : '';
+  }
+
+  if (t - ultimaLatencia > 1000) { ultimaLatencia = t; pintarLatencia(); }
+}
+requestAnimationFrame(bucle);
+
+$('conectar').onclick = conectar;
+$('dispositivo').onchange = () => entrada && abrir();
+document.querySelectorAll('input[name=canal]').forEach((r) => (r.onchange = () => entrada && abrir()));
+$('escuchar').onclick = () => ponerEscucha($('escuchar').getAttribute('aria-pressed') !== 'true');
+$('volumen').oninput = () => ponerEscucha($('escuchar').getAttribute('aria-pressed') === 'true');
+navigator.mediaDevices?.addEventListener?.('devicechange', () => entrada && rellenarDispositivos());
+
+if (!navigator.mediaDevices?.getUserMedia) estado('Este navegador no deja usar la entrada de audio (abre la página con https o localhost)', false);
+</script>
+</body>
+</html>
