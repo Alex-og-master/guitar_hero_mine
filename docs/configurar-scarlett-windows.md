@@ -29,7 +29,7 @@
 - Cuando uses nuestro ampli, **apágalo**: si no, oirás la guitarra dos veces (seca y con el ampli).
 
 ## 6. Probar en el banco de pruebas
-1. Abre https://alex-og-master.github.io/estudio-guitarra/ en Chrome o Edge.
+1. Abre https://alex-og-master.github.io/guitar_hero_mine/ en Chrome o Edge.
 2. Dale a «Conectar», acepta el permiso del micrófono y elige «Scarlett Solo».
 3. Canal: **derecho (entrada 2)**.
 4. Toca: el medidor se mueve y el afinador te dice la nota.

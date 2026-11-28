@@ -2,7 +2,7 @@
 
 Mi estudio de guitarra en el navegador: ampli y pedales propios, grabador y una jam que nunca se repite.
 
-**Abrir:** https://alex-og-master.github.io/estudio-guitarra/
+**Abrir:** https://alex-og-master.github.io/guitar_hero_mine/
 
 ## Qué hay ahora
 - **Banco de pruebas**: comprueba que la interfaz llega bien. Eliges la entrada y el canal, ves el nivel, afinas, ves la latencia y puedes oírte.
