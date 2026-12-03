@@ -24,7 +24,7 @@ GitHub lo compila solo cada vez que se sube un cambio en `ampli/`. Windows puede
 Hace falta Visual Studio 2022 (con "Desarrollo para el escritorio con C++") y CMake:
 
 ```
-cmake -S ampli -B build -G "Visual Studio 17 2022" -A x64
+cmake -S ampli -B build -A x64
 cmake --build build --config Release --target Ampli_Standalone
 ```
 

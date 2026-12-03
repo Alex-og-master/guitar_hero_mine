@@ -18,10 +18,10 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Configurar
-        run: cmake -S ampli -B build -G "Visual Studio 17 2022" -A x64 -DAMPLI_PRUEBAS=ON
+        run: cmake -S ampli -B build -A x64 -DAMPLI_PRUEBAS=ON
 
       - name: Compilar
         run: cmake --build build --config Release --target Ampli_Standalone Ampli_VST3 PruebaCadena --parallel
