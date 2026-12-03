@@ -1,0 +1,111 @@
+// Prueba del procesado sin tarjeta de sonido: genera una guitarra sintética (Karplus-Strong),
+// la pasa por la cadena con cada canal y comprueba niveles, NaN, ruido con la puerta y coste de CPU.
+// Si se le pasa una carpeta, guarda WAVs para escucharlos.
+#include <juce_audio_formats/juce_audio_formats.h>
+#include "Cadena.h"
+#include <chrono>
+#include <cstdio>
+
+static std::vector<float> guitarra (double fs, double segundos)
+{
+    std::vector<float> s ((size_t) (fs * segundos), 0.0f);
+    juce::Random rnd (1234);
+    auto cuerda = [&] (double f, double inicio, float amp)
+    {
+        const int periodo = (int) std::round (fs / f);
+        std::vector<float> linea ((size_t) periodo);
+        for (auto& v : linea) v = (rnd.nextFloat() * 2.0f - 1.0f) * amp;
+        const size_t ini = (size_t) (inicio * fs);
+        int idx = 0;
+        for (size_t i = ini; i < s.size(); ++i)
+        {
+            const int sig = (idx + 1) % periodo;
+            const float v = linea[(size_t) idx];
+            linea[(size_t) idx] = 0.996f * 0.5f * (linea[(size_t) idx] + linea[(size_t) sig]);
+            s[i] += v;
+            idx = sig;
+        }
+    };
+    // Mi grave suelto y luego un acorde de Mi (como tocado con pastilla de puente, nivel típico ~ -12 dBFS)
+    cuerda (82.41, 0.0, 0.25f);
+    for (double f : { 82.41, 123.47, 164.81, 207.65, 246.94, 329.63 })
+        cuerda (f, 1.5, 0.12f);
+    return s;
+}
+
+static float rmsDb (const std::vector<float>& v, size_t a, size_t b)
+{
+    double acc = 0; for (size_t i = a; i < b; ++i) acc += (double) v[i] * v[i];
+    return juce::Decibels::gainToDecibels ((float) std::sqrt (acc / (double) (b - a)), -120.0f);
+}
+
+static void guardar (const juce::File& carpeta, const juce::String& nombre, const std::vector<float>& v, double fs)
+{
+    juce::WavAudioFormat wav;
+    auto f = carpeta.getChildFile (nombre + ".wav");
+    f.deleteFile();
+    std::unique_ptr<juce::OutputStream> os (f.createOutputStream().release());
+    if (auto* w = wav.createWriterFor (os.get(), fs, 1, 24, {}, 0))
+    {
+        os.release();
+        std::unique_ptr<juce::AudioFormatWriter> escritor (w);
+        const float* canales[] = { v.data() };
+        escritor->writeFromFloatArrays (canales, 1, (int) v.size());
+    }
+}
+
+int main (int argc, char** argv)
+{
+    const double fs = 48000.0;
+    const int bloque = 64;
+    const auto entrada = guitarra (fs, 5.0);
+    juce::File carpeta = argc > 1 ? juce::File (juce::String (argv[1])) : juce::File();
+    if (carpeta != juce::File()) { carpeta.createDirectory(); guardar (carpeta, "0-seco", entrada, fs); }
+
+    std::printf ("Entrada: %.1f dB RMS\n", rmsDb (entrada, 0, entrada.size()));
+    bool ok = true;
+    const char* nombres[] = { "limpio", "crunch", "distorsion" };
+
+    for (int c = 0; c < 3; ++c)
+    {
+        ampli::Cadena cadena;
+        ampli::Ajustes a; a.canal = (ampli::Canal) c; a.ganancia = 6.0f; a.volumen = 6.0f;
+        cadena.preparar (fs, bloque);
+        cadena.aplicarAjustes (a, true);
+        auto x = entrada;
+        const auto t0 = std::chrono::steady_clock::now();
+        for (size_t i = 0; i < x.size(); i += bloque)
+            cadena.procesar (x.data() + i, (int) std::min<size_t> (bloque, x.size() - i));
+        const double seg = std::chrono::duration<double> (std::chrono::steady_clock::now() - t0).count();
+
+        float pico = 0; bool nan = false;
+        for (auto v : x) { pico = std::max (pico, std::abs (v)); nan |= ! std::isfinite (v); }
+        const float rms = rmsDb (x, (size_t) (1.5 * fs), (size_t) (3.0 * fs));
+        std::printf ("%-11s RMS acorde %6.1f dB  pico %.3f  CPU %.2f %% de un núcleo  latencia %d muestras%s\n",
+                     nombres[c], rms, pico, 100.0 * seg / 5.0, cadena.latenciaMuestras(), nan ? "  ¡NaN!" : "");
+        ok &= ! nan && pico <= 0.951f && rms > -40.0f;
+        if (carpeta != juce::File()) guardar (carpeta, juce::String (c + 1) + "-" + nombres[c], x, fs);
+    }
+
+    // Puerta: ruido de fondo de −70 dB debe quedar en silencio con la distorsión al máximo.
+    {
+        ampli::Cadena cadena;
+        ampli::Ajustes a; a.canal = ampli::Canal::distorsion; a.ganancia = 10.0f; a.puertaDb = -60.0f;
+        cadena.preparar (fs, bloque); cadena.aplicarAjustes (a, true);
+        juce::Random rnd (7);
+        std::vector<float> ruido ((size_t) fs * 2);
+        for (auto& v : ruido) v = (rnd.nextFloat() * 2.0f - 1.0f) * juce::Decibels::decibelsToGain (-70.0f);
+        auto sinPuerta = ruido;
+        for (size_t i = 0; i < ruido.size(); i += bloque) cadena.procesar (ruido.data() + i, bloque);
+        a.puertaDb = -80.0f;
+        ampli::Cadena c2; c2.preparar (fs, bloque); c2.aplicarAjustes (a, true);
+        for (size_t i = 0; i < sinPuerta.size(); i += bloque) c2.procesar (sinPuerta.data() + i, bloque);
+        const float con = rmsDb (ruido, (size_t) fs, ruido.size());
+        const float sin = rmsDb (sinPuerta, (size_t) fs, sinPuerta.size());
+        std::printf ("Puerta: ruido -70 dB con distorsión a tope -> sin puerta %.1f dB, con puerta %.1f dB\n", sin, con);
+        ok &= con < sin - 30.0f;
+    }
+
+    std::printf (ok ? "OK\n" : "FALLO\n");
+    return ok ? 0 : 1;
+}

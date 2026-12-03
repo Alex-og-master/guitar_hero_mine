@@ -4,3 +4,5 @@ Thumbs.db
 *.wav
 *.mp3
 grabaciones/
+build/
+ampli/build/

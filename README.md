@@ -5,10 +5,11 @@ Mi estudio de guitarra en el navegador: ampli y pedales propios, grabador y una 
 **Abrir:** https://alex-og-master.github.io/guitar_hero_mine/
 
 ## Qué hay ahora
+- **Ampli** (programa de Windows, sin retraso con ASIO): [descargar Ampli.exe](https://github.com/Alex-og-master/guitar_hero_mine/releases/download/ampli/Ampli.exe) · [cómo usarlo](ampli/README.md)
 - **Banco de pruebas**: comprueba que la interfaz llega bien. Eliges la entrada y el canal, ves el nivel, afinas, ves la latencia y puedes oírte.
 
 ## Lo que viene
-1. Ampli con 3 canales, pantallas, delay, reverb y el delay armónico
+1. Ampli v1: pantallas con respuestas de impulso, delay, reverb y el delay armónico
 2. Grabador multipista (grabación en seco para cambiar el ampli después)
 3. Jam infinita que te escucha
 4. Modo reto para aprender el mástil

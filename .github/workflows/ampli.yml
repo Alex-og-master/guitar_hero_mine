@@ -1,0 +1,56 @@
+name: Ampli (Windows)
+
+# Compila el ampli para Windows en cada cambio y lo deja descargable en la release «ampli»:
+#   https://github.com/Alex-og-master/guitar_hero_mine/releases/download/ampli/Ampli.exe
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ampli/**"
+      - "third_party/asiosdk/**"
+      - ".github/workflows/ampli.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -S ampli -B build -G "Visual Studio 17 2022" -A x64 -DAMPLI_PRUEBAS=ON
+
+      - name: Compilar
+        run: cmake --build build --config Release --target Ampli_Standalone Ampli_VST3 PruebaCadena --parallel
+
+      - name: Probar el procesado
+        run: build/PruebaCadena_artefacts/Release/PruebaCadena.exe
+
+      - name: Empaquetar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force salida | Out-Null
+          Copy-Item build/Ampli_artefacts/Release/Standalone/Ampli.exe salida/Ampli.exe
+          Compress-Archive -Path build/Ampli_artefacts/Release/VST3/Ampli.vst3 -DestinationPath salida/Ampli-VST3.zip -Force
+          Get-ChildItem salida
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ampli-windows
+          path: salida/*
+
+      - name: Publicar en la release «ampli»
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTAS="Última versión del ampli para Windows (commit ${GITHUB_SHA::7}). Ampli.exe = programa suelto; Ampli-VST3.zip = plugin."
+          if gh release view ampli >/dev/null 2>&1; then
+            gh release edit ampli --notes "$NOTAS"
+            gh release upload ampli salida/Ampli.exe salida/Ampli-VST3.zip --clobber
+          else
+            gh release create ampli salida/Ampli.exe salida/Ampli-VST3.zip --title "Ampli (Windows)" --notes "$NOTAS"
+          fi
