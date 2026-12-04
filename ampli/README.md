@@ -18,6 +18,7 @@ GitHub lo compila solo cada vez que se sube un cambio en `ampli/`. Windows puede
 - **Entrada**: elegir entrada 1 (guitarra) o 2 (micro), medidor y **puerta de ruido** (quita el zumbido cuando no tocas).
 - **Canal**: Limpio, Crunch o Distorsión, con **Ganancia**. La distorsión se calcula a 4 veces la frecuencia para que no suene "digital".
 - **Tono**: Graves, Medios y Agudos.
+- **Afinador** (botón arriba): eliges la afinación (Estándar, Drop D, medio tono abajo, un tono abajo, Drop C, Open G, Open D, DADGAD) y la referencia del La. Te dice qué cuerda estás tocando, si tienes que apretar o aflojar, y por defecto silencia el ampli mientras afinas.
 - **Salida**: **Pantalla** (simula el altavoz; sin ella la distorsión suena a abeja), **Volumen** y medidor. Hay un limitador de seguridad para que nunca pegue un pico fuerte en los cascos.
 
 ## Compilar en el PC (opcional)
@@ -33,6 +34,7 @@ JUCE se descarga solo. Prueba del procesado sin tarjeta de sonido: añade `-DAMP
 ## Código
 - `src/Cadena.h` — todo el sonido: puerta → filtro de entrada → previo con sobremuestreo → tono → potencia → pantalla → volumen → limitador. No depende de la interfaz, por eso se puede probar solo.
 - `src/Procesador.*` — el plugin: parámetros, elegir canal de entrada, medidores.
+- `src/Afinador.h`, `src/PanelAfinador.*` — afinaciones, detección de la nota y el panel del afinador.
 - `src/Editor.*`, `src/Aspecto.h` — la ventana, con aspecto propio de papel y tinta.
 
 ## Licencias

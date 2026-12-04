@@ -26,7 +26,8 @@ juce_add_plugin(Ampli
 
 target_sources(Ampli PRIVATE
     src/Procesador.cpp
-    src/Editor.cpp)
+    src/Editor.cpp
+    src/PanelAfinador.cpp)
 
 target_include_directories(Ampli PRIVATE src)
 

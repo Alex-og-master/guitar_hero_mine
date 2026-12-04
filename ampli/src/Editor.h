@@ -2,6 +2,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "Procesador.h"
 #include "Aspecto.h"
+#include "PanelAfinador.h"
 
 class Medidor : public juce::Component
 {
@@ -49,6 +50,9 @@ private:
 
     juce::TextButton botonScarlett { "Usar la Scarlett (ASIO)" };
     juce::TextButton botonAjustes  { "Ajustes de audio" };
+    juce::TextButton botonAfinador { "Afinador" };
+    PanelAfinador panelAfinador;
+    void mostrarAfinador (bool);
     juce::Label latencia, aviso, estado;
     Medidor medidorEntrada, medidorSalida;
 

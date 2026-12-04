@@ -52,7 +52,7 @@ void Medidor::paint (juce::Graphics& g)
     g.drawRoundedRectangle (r, 3.0f, 2.0f);
 }
 
-Editor::Editor (Procesador& p) : AudioProcessorEditor (&p), proc (p)
+Editor::Editor (Procesador& p) : AudioProcessorEditor (&p), proc (p), panelAfinador (p)
 {
     setLookAndFeel (&aspecto);
 
@@ -119,6 +119,12 @@ Editor::Editor (Procesador& p) : AudioProcessorEditor (&p), proc (p)
         addAndMakeVisible (botonAjustes);
     }
 
+    botonAfinador.setClickingTogglesState (true);
+    botonAfinador.onClick = [this] { mostrarAfinador (botonAfinador.getToggleState()); };
+    addAndMakeVisible (botonAfinador);
+    panelAfinador.alCerrar = [this] { mostrarAfinador (false); };
+    addChildComponent (panelAfinador);
+
     setSize (920, 500);
     startTimerHz (30);
     timerCallback();
@@ -129,6 +135,13 @@ Editor::~Editor() { setLookAndFeel (nullptr); }
 bool Editor::esPrograma() const
 {
     return proc.wrapperType == juce::AudioProcessor::wrapperType_Standalone && holder() != nullptr;
+}
+
+void Editor::mostrarAfinador (bool si)
+{
+    botonAfinador.setToggleState (si, juce::dontSendNotification);
+    panelAfinador.setVisible (si);
+    if (si) panelAfinador.toFront (false);
 }
 
 void Editor::prepararPerilla (Perilla& p, const juce::String& id, const juce::String& texto)
@@ -181,12 +194,16 @@ void Editor::resized()
     auto r = getLocalBounds();
     auto cabecera = r.removeFromTop (88).reduced (24, 12);
     auto derecha = cabecera.removeFromRight (560);
-    if (esPrograma())
     {
         auto botones = derecha.removeFromBottom (32);
-        botonAjustes.setBounds (botones.removeFromRight (170));
-        botones.removeFromRight (10);
-        botonScarlett.setBounds (botones.removeFromRight (220));
+        if (esPrograma())
+        {
+            botonAjustes.setBounds (botones.removeFromRight (160));
+            botones.removeFromRight (10);
+            botonScarlett.setBounds (botones.removeFromRight (210));
+            botones.removeFromRight (10);
+        }
+        botonAfinador.setBounds (botones.removeFromRight (110));
     }
     latencia.setBounds (derecha.removeFromTop (20));
     estado.setBounds (derecha.removeFromTop (18));
@@ -195,6 +212,7 @@ void Editor::resized()
     aviso.setBounds (pie);
 
     auto zona = r.reduced (20, 4);
+    panelAfinador.setBounds (zona.withTrimmedRight (-5).withTrimmedBottom (-5));
     const int hueco = 16;
     const int ancho = zona.getWidth() - 3 * hueco;
     cajaEntrada = zona.removeFromLeft (ancho * 23 / 100); zona.removeFromLeft (hueco);

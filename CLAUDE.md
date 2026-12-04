@@ -29,10 +29,11 @@ Proyecto aparte: **no se cruza con otros proyectos** (ni Clawdy, ni el mar evolu
 
 ## Plan (en este orden)
 1. **Banco de pruebas** (hecho, `index.html`): elegir entrada y canal, medidor de nivel, afinador, latencia, escucharse.
-2. **Ampli** (escritorio, JUCE). **v0 hecho**: entrada 1/2, puerta, canal limpio/crunch/distorsión con sobremuestreo ×4, graves/medios/agudos, potencia, pantalla por filtros, volumen, limitador de seguridad, medidores, latencia en pantalla y botón «Usar la Scarlett (ASIO)». **Pendiente v1**: pantallas con respuestas de impulso (`juce::dsp::Convolution`), delay, reverb, el primer pedal imposible: **delay armónico** (las repeticiones avanzan por la escala), pedalera dibujada a mano, presets y afinador integrado.
+2. **Ampli** (escritorio, JUCE). **v0 hecho**: entrada 1/2, puerta, canal limpio/crunch/distorsión con sobremuestreo ×4, graves/medios/agudos, potencia, pantalla por filtros, volumen, limitador de seguridad, medidores, latencia en pantalla y botón «Usar la Scarlett (ASIO)». **Afinador hecho** (4/12): botón «Afinador» que abre un panel con 8 afinaciones (Estándar, Drop D, medio tono abajo, un tono abajo, Drop C, Open G, Open D, DADGAD), referencia del La 430–450 Hz, «silenciar el ampli mientras afino», nota grande, dial de cents y las 6 cuerdas con la que suena resaltada (`Afinador.h`, `PanelAfinador.*`; la afinación elegida se guarda en el estado del plugin). **Pendiente v1**: pantallas con respuestas de impulso (`juce::dsp::Convolution`), delay, reverb, el primer pedal imposible: **delay armónico** (las repeticiones avanzan por la escala), pedalera dibujada a mano y presets.
 3. **Grabador v1**: multipista, metrónomo y cuenta atrás, grabar **en seco** y re-ampear después, exportar WAV/MP3, compensar la latencia de grabación.
 4. **Jam infinita v1**: base de batería + bajo que nunca se repite (bloques encadenados con probabilidades, secciones), mástil con las notas buenas y la que tocas, resumen por chorus. "Congelar la jam" para grabar encima.
 5. **Modo reto** (Mástil a ciegas): "¡Toca un Fa!" sobre la base y a ritmo.
+   - **Retos diarios para aprender** (idea del usuario, 4/12): un reto nuevo cada día con **metrónomo** (p. ej. escalas a X bpm que van subiendo, cambios de acordes, rasgueos, notas del mástil), racha de días y progreso. Decidir más adelante si va dentro del ampli (metrónomo sin latencia, escucha la guitarra) o en la web.
 6. Banda que reacciona, tomas, "guárdame eso", cuaderno de riffs, tablatura automática, doblar guitarras.
 
 ## Estructura

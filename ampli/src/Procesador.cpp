@@ -96,8 +96,20 @@ void Procesador::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffe
     nivelEntrada.store (juce::jmax (picoIn, nivelEntrada.load() * 0.9f));
     if (picoIn > 0.99f) saturaEntrada.store (true);
 
+    // Copia para el afinador (la señal de la guitarra tal cual, antes del ampli).
+    {
+        int pos = posAnillo.load (std::memory_order_relaxed);
+        for (int i = 0; i < n; ++i)
+        {
+            anillo[(size_t) pos] = x[i];
+            pos = (pos + 1) & (tamAnillo - 1);
+        }
+        posAnillo.store (pos, std::memory_order_release);
+    }
+
     cadena.aplicarAjustes (leerAjustes());
     cadena.procesar (x, n);
+    if (silenciarSalida.load()) juce::FloatVectorOperations::clear (x, n);
 
     for (int c = 0; c < buffer.getNumChannels(); ++c)
         buffer.copyFrom (c, 0, x, n);
@@ -105,6 +117,18 @@ void Procesador::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffe
     const auto rango = juce::FloatVectorOperations::findMinAndMax (x, n);
     const float picoOut = juce::jmax (rango.getEnd(), -rango.getStart());
     nivelSalida.store (juce::jmax (picoOut, nivelSalida.load() * 0.9f));
+}
+
+void Procesador::copiarUltimas (float* destino, int n) const
+{
+    n = juce::jmin (n, tamAnillo);
+    const int fin = posAnillo.load (std::memory_order_acquire);
+    int pos = (fin - n + tamAnillo) & (tamAnillo - 1);
+    for (int i = 0; i < n; ++i)
+    {
+        destino[i] = anillo[(size_t) pos];
+        pos = (pos + 1) & (tamAnillo - 1);
+    }
 }
 
 void Procesador::getStateInformation (juce::MemoryBlock& destino)

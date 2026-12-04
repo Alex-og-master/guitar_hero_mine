@@ -3,6 +3,7 @@
 // Si se le pasa una carpeta, guarda WAVs para escucharlos.
 #include <juce_audio_formats/juce_audio_formats.h>
 #include "Cadena.h"
+#include "Afinador.h"
 #include <chrono>
 #include <cstdio>
 
@@ -104,6 +105,36 @@ int main (int argc, char** argv)
         const float sin = rmsDb (sinPuerta, (size_t) fs, sinPuerta.size());
         std::printf ("Puerta: ruido -70 dB con distorsión a tope -> sin puerta %.1f dB, con puerta %.1f dB\n", sin, con);
         ok &= con < sin - 30.0f;
+    }
+
+    // Afinador: cuerdas sintéticas de todas las afinaciones, leídas a mitad de la nota.
+    {
+        afinador::Detector det;
+        int fallos = 0, total = 0;
+        double peor = 0.0;
+        for (auto& af : afinador::afinaciones())
+            for (int c = 0; c < 6; ++c)
+            {
+                const double f = afinador::midiAHz (af.midi[(size_t) c]);
+                // Nota de guitarra sintética exacta: armónicos con más fuerza en el 2.º y el 3.º (como una pastilla de puente)
+                std::vector<float> s ((size_t) fs, 0.0f);
+                const float pesos[] = { 0.6f, 1.0f, 0.7f, 0.45f, 0.3f, 0.2f, 0.12f, 0.08f };
+                for (size_t i = 0; i < s.size(); ++i)
+                {
+                    const double t = (double) i / fs;
+                    double v = 0.0;
+                    for (int h = 1; h <= 8; ++h)
+                        if (f * h < fs / 2) v += pesos[h - 1] * std::exp (-t * (1.5 + h)) * std::sin (juce::MathConstants<double>::twoPi * f * h * t + h);
+                    s[i] = (float) (0.15 * v);
+                }
+                const float hz = det.detectar (s.data() + (size_t) (0.3 * fs), 4096, fs);
+                const double cents = hz > 0 ? 1200.0 * std::log2 (hz / f) : 9999.0;
+                peor = std::max (peor, std::abs (cents));
+                ++total;
+                if (std::abs (cents) > 5.0) { ++fallos; std::printf ("  fallo %s cuerda %d: %.1f Hz (esperado %.1f)\n", af.nombre, 6 - c, hz, f); }
+            }
+        std::printf ("Afinador: %d/%d cuerdas bien, peor error %.1f cents\n", total - fallos, total, peor);
+        ok &= fallos == 0;
     }
 
     std::printf (ok ? "OK\n" : "FALLO\n");

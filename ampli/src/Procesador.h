@@ -35,12 +35,20 @@ public:
     std::atomic<float> nivelEntrada { 0.0f }, nivelSalida { 0.0f };
     std::atomic<bool> saturaEntrada { false };
 
+    // Afinador: el hilo de audio guarda la entrada sin procesar en un anillo; la interfaz copia lo último.
+    void copiarUltimas (float* destino, int n) const;
+    std::atomic<bool> silenciarSalida { false };    // «silenciar mientras afino»
+
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout crearParametros();
     ampli::Ajustes leerAjustes() const;
 
     ampli::Cadena cadena;
     juce::AudioBuffer<float> mono;
+
+    static constexpr int tamAnillo = 16384;          // potencia de 2
+    std::vector<float> anillo = std::vector<float> ((size_t) tamAnillo, 0.0f);
+    std::atomic<int> posAnillo { 0 };
 
     std::atomic<float>* pEntrada; std::atomic<float>* pPuerta; std::atomic<float>* pCanal;
     std::atomic<float>* pGanancia; std::atomic<float>* pGraves; std::atomic<float>* pMedios;
