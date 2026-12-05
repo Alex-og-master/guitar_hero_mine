@@ -4,6 +4,7 @@
 #include <juce_audio_formats/juce_audio_formats.h>
 #include "Cadena.h"
 #include "Afinador.h"
+#include "Sonidos.h"
 #include <chrono>
 #include <cstdio>
 
@@ -135,6 +136,38 @@ int main (int argc, char** argv)
             }
         std::printf ("Afinador: %d/%d cuerdas bien, peor error %.1f cents\n", total - fallos, total, peor);
         ok &= fallos == 0;
+    }
+
+    // Sonidos: guardar, leer de nuevo desde el archivo, sobrescribir y borrar.
+    {
+        auto tmp = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("ampli-prueba-sonidos.xml");
+        tmp.deleteFile();
+        auto a = sonidos::hacer (ampli::Canal::distorsion, 7.3f, 6.1f, 3.4f, 6.6f, -57.0f, 4.2f);
+        bool bien = true;
+        {
+            sonidos::Biblioteca b (tmp);
+            bien &= b.guardar ("Metal", juce::String::fromUTF8 ("Mi riff ñandú"), a);
+            bien &= b.guardar ("Blues", "Otro", sonidos::hacer (ampli::Canal::crunch, 3, 5, 6, 5, -80));
+        }
+        {
+            sonidos::Biblioteca b (tmp);
+            auto metal = b.delUsuario ("Metal");
+            bien &= metal.size() == 1 && metal[0].nombre == juce::String::fromUTF8 ("Mi riff ñandú") && sonidos::parecidos (metal[0].ajustes, a);
+            bien &= b.todos ("Metal").size() == sonidos::deFabrica ("Metal").size() + 1;
+            bien &= b.guardar ("Metal", juce::String::fromUTF8 ("Mi riff ñandú"), sonidos::hacer (ampli::Canal::limpio, 1, 1, 1, 1, -80));
+            bien &= b.delUsuario ("Metal").size() == 1 && b.delUsuario ("Metal")[0].ajustes.canal == ampli::Canal::limpio;
+            bien &= b.borrar ("Metal", juce::String::fromUTF8 ("Mi riff ñandú"));
+        }
+        {
+            sonidos::Biblioteca b (tmp);
+            bien &= b.delUsuario ("Metal").empty() && b.delUsuario ("Blues").size() == 1;
+        }
+        int fabrica = 0;
+        for (auto& e : sonidos::estilos()) fabrica += (int) sonidos::deFabrica (e).size();
+        std::printf ("Sonidos: %d de fábrica en %d estilos; guardar/leer/sobrescribir/borrar %s\n",
+                     fabrica, sonidos::estilos().size(), bien ? "bien" : "MAL");
+        tmp.deleteFile();
+        ok &= bien;
     }
 
     std::printf (ok ? "OK\n" : "FALLO\n");

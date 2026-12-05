@@ -3,6 +3,7 @@
 #include "Procesador.h"
 #include "Aspecto.h"
 #include "PanelAfinador.h"
+#include "Sonidos.h"
 
 class Medidor : public juce::Component
 {
@@ -53,6 +54,21 @@ private:
     juce::TextButton botonAfinador { "Afinador" };
     PanelAfinador panelAfinador;
     void mostrarAfinador (bool);
+
+    // Estilos y sonidos guardados
+    sonidos::Biblioteca biblioteca;
+    std::vector<sonidos::Sonido> listaSonidos;
+    int sonidoCargado = -1;
+    juce::Label etiquetaEstilo, etiquetaSonido, modificado;
+    juce::ComboBox estilo, sonido;
+    juce::TextButton botonGuardar { "Guardar" }, botonBorrar { "Borrar" };
+    juce::String estiloActual() const;
+    void rellenarSonidos (const juce::String& seleccionar = {});
+    void elegirSonido();
+    void guardarSonido();
+    void borrarSonido();
+    void pedirNombre (const juce::String& sugerido, std::function<void (juce::String)> alAceptar);
+    void confirmar (const juce::String& titulo, const juce::String& texto, const juce::String& si, std::function<void()> alAceptar);
     juce::Label latencia, aviso, estado;
     Medidor medidorEntrada, medidorSalida;
 

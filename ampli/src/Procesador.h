@@ -31,6 +31,10 @@ public:
 
     juce::AudioProcessorValueTreeState parametros;
 
+    // Leer y poner todos los ajustes de golpe (para los sonidos guardados).
+    ampli::Ajustes leerAjustes() const;
+    void ponerAjustes (const ampli::Ajustes&);
+
     // Para los medidores de la interfaz (pico, 0..1), se leen desde el hilo de la interfaz.
     std::atomic<float> nivelEntrada { 0.0f }, nivelSalida { 0.0f };
     std::atomic<bool> saturaEntrada { false };
@@ -41,7 +45,6 @@ public:
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout crearParametros();
-    ampli::Ajustes leerAjustes() const;
 
     ampli::Cadena cadena;
     juce::AudioBuffer<float> mono;

@@ -58,6 +58,27 @@ ampli::Ajustes Procesador::leerAjustes() const
     return a;
 }
 
+void Procesador::ponerAjustes (const ampli::Ajustes& a)
+{
+    auto poner = [this] (const char* id, float valor)
+    {
+        if (auto* p = parametros.getParameter (id))
+        {
+            p->beginChangeGesture();
+            p->setValueNotifyingHost (p->convertTo0to1 (valor));
+            p->endChangeGesture();
+        }
+    };
+    poner ("canal", (float) (int) a.canal);
+    poner ("ganancia", a.ganancia);
+    poner ("graves", a.graves);
+    poner ("medios", a.medios);
+    poner ("agudos", a.agudos);
+    poner ("puerta", a.puertaDb);
+    poner ("pantalla", a.pantalla ? 1.0f : 0.0f);
+    poner ("volumen", a.volumen);
+}
+
 bool Procesador::isBusesLayoutSupported (const BusesLayout& capas) const
 {
     const auto salida = capas.getMainOutputChannelSet();

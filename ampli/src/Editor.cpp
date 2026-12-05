@@ -125,7 +125,38 @@ Editor::Editor (Procesador& p) : AudioProcessorEditor (&p), proc (p), panelAfina
     panelAfinador.alCerrar = [this] { mostrarAfinador (false); };
     addChildComponent (panelAfinador);
 
-    setSize (920, 500);
+    // Barra de estilos y sonidos
+    for (auto* e : { &etiquetaEstilo, &etiquetaSonido })
+    {
+        e->setFont (letra (15.0f, true));
+        e->setColour (juce::Label::textColourId, colores::papel);
+        e->setJustificationType (juce::Justification::centredRight);
+        addAndMakeVisible (*e);
+    }
+    etiquetaEstilo.setText ("Estilo", juce::dontSendNotification);
+    etiquetaSonido.setText ("Sonido", juce::dontSendNotification);
+    estilo.addItemList (sonidos::estilos(), 1);
+    auto& estadoPlugin = proc.parametros.state;
+    estilo.setSelectedItemIndex (juce::jlimit (0, sonidos::estilos().size() - 1, (int) estadoPlugin.getProperty ("estilo", 2)),
+                                 juce::dontSendNotification);
+    estilo.onChange = [this]
+    {
+        proc.parametros.state.setProperty ("estilo", estilo.getSelectedItemIndex(), nullptr);
+        sonidoCargado = -1;
+        rellenarSonidos();
+    };
+    sonido.setTextWhenNothingSelected (u8 ("Elige un sonido…"));
+    sonido.onChange = [this] { elegirSonido(); };
+    botonGuardar.onClick = [this] { guardarSonido(); };
+    botonBorrar.onClick  = [this] { borrarSonido(); };
+    modificado.setFont (letra (13.0f));
+    modificado.setColour (juce::Label::textColourId, colores::ambar);
+    for (juce::Component* c : { (juce::Component*) &estilo, (juce::Component*) &sonido, (juce::Component*) &botonGuardar,
+                                (juce::Component*) &botonBorrar, (juce::Component*) &modificado })
+        addAndMakeVisible (c);
+    rellenarSonidos (estadoPlugin.getProperty ("sonido", "").toString());
+
+    setSize (920, 550);
     startTimerHz (30);
     timerCallback();
 }
@@ -135,6 +166,122 @@ Editor::~Editor() { setLookAndFeel (nullptr); }
 bool Editor::esPrograma() const
 {
     return proc.wrapperType == juce::AudioProcessor::wrapperType_Standalone && holder() != nullptr;
+}
+
+juce::String Editor::estiloActual() const
+{
+    return sonidos::estilos()[juce::jmax (0, estilo.getSelectedItemIndex())];
+}
+
+void Editor::rellenarSonidos (const juce::String& seleccionar)
+{
+    listaSonidos = biblioteca.todos (estiloActual());
+    sonido.clear (juce::dontSendNotification);
+    bool cabeceraMios = false;
+    for (int i = 0; i < (int) listaSonidos.size(); ++i)
+    {
+        if (! listaSonidos[(size_t) i].deFabrica && ! cabeceraMios)
+        {
+            sonido.addSectionHeading ("Mis sonidos");
+            cabeceraMios = true;
+        }
+        sonido.addItem (listaSonidos[(size_t) i].nombre, i + 1);
+    }
+    sonidoCargado = -1;
+    if (seleccionar.isNotEmpty())
+        for (int i = 0; i < (int) listaSonidos.size(); ++i)
+            if (listaSonidos[(size_t) i].nombre == seleccionar)
+            {
+                sonido.setSelectedId (i + 1, juce::dontSendNotification);
+                sonidoCargado = i;
+            }
+}
+
+void Editor::elegirSonido()
+{
+    const int i = sonido.getSelectedId() - 1;
+    if (i < 0 || i >= (int) listaSonidos.size()) return;
+    proc.ponerAjustes (listaSonidos[(size_t) i].ajustes);
+    sonidoCargado = i;
+    proc.parametros.state.setProperty ("sonido", listaSonidos[(size_t) i].nombre, nullptr);
+}
+
+void Editor::guardarSonido()
+{
+    juce::String sugerido;
+    if (sonidoCargado >= 0 && ! listaSonidos[(size_t) sonidoCargado].deFabrica)
+        sugerido = listaSonidos[(size_t) sonidoCargado].nombre;
+    else
+        sugerido = u8 ("Mi sonido ") + juce::String ((int) biblioteca.delUsuario (estiloActual()).size() + 1);
+
+    pedirNombre (sugerido, [this] (juce::String nombre)
+    {
+        nombre = nombre.trim();
+        if (nombre.isEmpty()) return;
+        const auto estiloGuardar = estiloActual();
+        auto hacerlo = [this, nombre, estiloGuardar]
+        {
+            if (! biblioteca.guardar (estiloGuardar, nombre, proc.leerAjustes()))
+                estado.setText ("No he podido guardar en " + biblioteca.ruta().getFullPathName(), juce::dontSendNotification);
+            rellenarSonidos (nombre);
+            proc.parametros.state.setProperty ("sonido", nombre, nullptr);
+        };
+        bool esDeFabrica = false;
+        for (auto& f : sonidos::deFabrica (estiloGuardar)) if (f.nombre == nombre) esDeFabrica = true;
+        if (esDeFabrica)
+            estado.setText (u8 ("Ese nombre es de un sonido de fábrica: elige otro."), juce::dontSendNotification);
+        else if (biblioteca.existe (estiloGuardar, nombre))
+            confirmar ("Sobrescribir", u8 ("Ya tienes un sonido llamado «") + nombre + u8 ("» en ") + estiloGuardar + u8 (". ¿Lo cambias por el actual?"),
+                       "Sobrescribir", hacerlo);
+        else
+            hacerlo();
+    });
+}
+
+void Editor::borrarSonido()
+{
+    if (sonidoCargado < 0 || listaSonidos[(size_t) sonidoCargado].deFabrica) return;
+    const auto nombre = listaSonidos[(size_t) sonidoCargado].nombre;
+    const auto estiloBorrar = estiloActual();
+    confirmar ("Borrar sonido", u8 ("¿Borrar «") + nombre + u8 ("» de ") + estiloBorrar + u8 ("? No se puede deshacer."), "Borrar",
+               [this, nombre, estiloBorrar]
+               {
+                   biblioteca.borrar (estiloBorrar, nombre);
+                   proc.parametros.state.setProperty ("sonido", "", nullptr);
+                   rellenarSonidos();
+               });
+}
+
+void Editor::pedirNombre (const juce::String& sugerido, std::function<void (juce::String)> alAceptar)
+{
+    auto* w = new juce::AlertWindow ("Guardar sonido", u8 ("Nombre para este sonido (se guarda en ") + estiloActual() + "):",
+                                     juce::MessageBoxIconType::NoIcon, this);
+    w->addTextEditor ("nombre", sugerido);
+    w->addButton ("Guardar", 1, juce::KeyPress (juce::KeyPress::returnKey));
+    w->addButton ("Cancelar", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+    juce::Component::SafePointer<Editor> seguro (this);
+    w->enterModalState (true, juce::ModalCallbackFunction::create ([seguro, w, alAceptar] (int r)
+    {
+        if (r == 1 && seguro != nullptr) alAceptar (w->getTextEditorContents ("nombre"));
+    }), true);
+    // Que se pueda escribir directamente: el nombre sugerido seleccionado y el cursor dentro.
+    if (auto* editor = w->getTextEditor ("nombre"))
+    {
+        editor->grabKeyboardFocus();
+        editor->selectAll();
+    }
+}
+
+void Editor::confirmar (const juce::String& titulo, const juce::String& texto, const juce::String& si, std::function<void()> alAceptar)
+{
+    auto* w = new juce::AlertWindow (titulo, texto, juce::MessageBoxIconType::QuestionIcon, this);
+    w->addButton (si, 1, juce::KeyPress (juce::KeyPress::returnKey));
+    w->addButton ("Cancelar", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+    juce::Component::SafePointer<Editor> seguro (this);
+    w->enterModalState (true, juce::ModalCallbackFunction::create ([seguro, alAceptar] (int r)
+    {
+        if (r == 1 && seguro != nullptr) alAceptar();
+    }), true);
 }
 
 void Editor::mostrarAfinador (bool si)
@@ -208,6 +355,23 @@ void Editor::resized()
     latencia.setBounds (derecha.removeFromTop (20));
     estado.setBounds (derecha.removeFromTop (18));
 
+    {   // Barra de estilos y sonidos
+        auto barra = r.removeFromTop (46).reduced (24, 7);
+        etiquetaEstilo.setBounds (barra.removeFromLeft (52));
+        barra.removeFromLeft (8);
+        estilo.setBounds (barra.removeFromLeft (140));
+        barra.removeFromLeft (16);
+        etiquetaSonido.setBounds (barra.removeFromLeft (60));
+        barra.removeFromLeft (8);
+        sonido.setBounds (barra.removeFromLeft (240));
+        barra.removeFromLeft (12);
+        botonGuardar.setBounds (barra.removeFromLeft (96));
+        barra.removeFromLeft (8);
+        botonBorrar.setBounds (barra.removeFromLeft (86));
+        barra.removeFromLeft (12);
+        modificado.setBounds (barra);
+    }
+
     auto pie = r.removeFromBottom (44).reduced (24, 6);
     aviso.setBounds (pie);
 
@@ -261,6 +425,13 @@ void Editor::timerCallback()
     const int canal = (int) proc.parametros.getRawParameterValue ("canal")->load();
     for (int i = 0; i < 3; ++i)
         botonesCanal[i].setToggleState (i == canal, juce::dontSendNotification);
+
+    // ¿El sonido cargado se ha tocado?
+    const bool tocado = sonidoCargado >= 0 && sonidoCargado < (int) listaSonidos.size()
+                        && ! sonidos::parecidos (proc.leerAjustes(), listaSonidos[(size_t) sonidoCargado].ajustes);
+    modificado.setText (tocado ? u8 ("modificado · Guardar para quedártelo") : juce::String(), juce::dontSendNotification);
+    botonBorrar.setEnabled (sonidoCargado >= 0 && sonidoCargado < (int) listaSonidos.size()
+                            && ! listaSonidos[(size_t) sonidoCargado].deFabrica);
 
     medidorEntrada.poner (proc.nivelEntrada.load());
     medidorSalida.poner (proc.nivelSalida.load());

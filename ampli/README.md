@@ -15,6 +15,7 @@ GitHub lo compila solo cada vez que se sube un cambio en `ampli/`. Windows puede
 4. Toca. Arriba a la derecha sale la latencia. Si oyes chasquidos, sube el bloque a 128 en «Ajustes de audio».
 
 ## Qué hay en la v0
+- **Estilo y Sonido** (barra de arriba): eliges un estilo (Limpio, Blues, Rock, Hard rock, Metal) y uno de sus sonidos de fábrica. Si tocas alguna perilla sale «modificado»; con **Guardar** lo guardas con tu nombre dentro de ese estilo (aparece en «Mis sonidos») y con **Borrar** quitas los tuyos. Se guardan en `%APPDATA%\Ampli\sonidos.xml`.
 - **Entrada**: elegir entrada 1 (guitarra) o 2 (micro), medidor y **puerta de ruido** (quita el zumbido cuando no tocas).
 - **Canal**: Limpio, Crunch o Distorsión, con **Ganancia**. La distorsión se calcula a 4 veces la frecuencia para que no suene "digital".
 - **Tono**: Graves, Medios y Agudos.
@@ -34,6 +35,7 @@ JUCE se descarga solo. Prueba del procesado sin tarjeta de sonido: añade `-DAMP
 ## Código
 - `src/Cadena.h` — todo el sonido: puerta → filtro de entrada → previo con sobremuestreo → tono → potencia → pantalla → volumen → limitador. No depende de la interfaz, por eso se puede probar solo.
 - `src/Procesador.*` — el plugin: parámetros, elegir canal de entrada, medidores.
+- `src/Sonidos.h` — estilos, sonidos de fábrica y los guardados por el usuario.
 - `src/Afinador.h`, `src/PanelAfinador.*` — afinaciones, detección de la nota y el panel del afinador.
 - `src/Editor.*`, `src/Aspecto.h` — la ventana, con aspecto propio de papel y tinta.
 
