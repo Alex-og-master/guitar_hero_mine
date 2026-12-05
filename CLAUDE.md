@@ -33,7 +33,11 @@ Proyecto aparte: **no se cruza con otros proyectos** (ni Clawdy, ni el mar evolu
 3. **Grabador v1**: multipista, metrónomo y cuenta atrás, grabar **en seco** y re-ampear después, exportar WAV/MP3, compensar la latencia de grabación.
 4. **Jam infinita v1**: base de batería + bajo que nunca se repite (bloques encadenados con probabilidades, secciones), mástil con las notas buenas y la que tocas, resumen por chorus. "Congelar la jam" para grabar encima.
 5. **Modo reto** (Mástil a ciegas): "¡Toca un Fa!" sobre la base y a ritmo.
-   - **Práctica diaria (hecha, 5/12)**: una tarea programada cada día a las 7:40 (Madrid) escribe `practica/dias/AAAA-MM-DD.json` siguiendo `practica/GUIA.md` (nivel básico, 30 min, rotación de 6 temas, progresión, riffs siempre originales), lo valida con `practica/validar.py`, lo añade a `practica/indice.json` y hace push. `practica.html` lo dibuja: tabs en SVG desde ASCII, diagramas de acordes, patrón de rasgueo, metrónomo y temporizador por ejercicio, «Hecho», racha y días anteriores (lo hecho, en localStorage). Más adelante: que el ampli abra la práctica y escuche (metrónomo sin latencia que te dice si corres o te retrasas).
+   - **Aprender (hecho, 5/12; sustituye a la práctica diaria)**: `aprender.html`, un «chess.com de la guitarra». **Problemas** que se corrigen escuchando la guitarra (tipos `nota`, `secuencia`, `bend`, `oido`, `acorde`, `ritmo`), ELO por tema (K=32), racha, contrarreloj de 3 min, pista, ver solución, y `?problema=<id>` para abrir uno concreto. **Clases** (`aprender/clases.json`, 16, 2–3 por tema) con explicación, tabs/acordes y sus problemas; se desbloquean en orden. Progreso en localStorage (`aprender-progreso`), incluida la calibración de latencia para el ritmo.
+     - Motor: `analisis.js` (altura McLeod sobre ventana de 2048 diezmada ×2, cuadros cada 512 muestras, segmentador de notas por golpe de púa y por cambio estable de altura para ligados, estimación de varias notas a la vez para acordes), `escucha.js` (AudioWorklet), `comprobar.js` (corrección por tipo), `corredor.js` (UI de un problema), `problemas.js` (biblioteca, generadores infinitos de mástil y oído, elección por nivel, ELO), `sinte.js` (guitarra sintética para oído).
+     - Pruebas: `node aprender/pruebas/prueba.mjs` (guitarra sintética: frases, ligados, bends, 7 acordes, ritmo). Para probar la página: WAV sintético como micrófono falso de Chrome (`--use-file-for-fake-audio-capture`).
+     - Biblioteca: `aprender/problemas/indice.json` lista los archivos; `base.json` (52, generado con `aprender/herramientas/crear_base.py`). **Tarea programada a las 7:40 (Madrid)** añade 8 problemas al día en `aprender/problemas/AAAA-MM-DD.json` siguiendo `aprender/GUIA.md` y los valida con `python3 aprender/validar.py`.
+     - Pendiente: que el ampli abra los problemas y escuche sin latencia (metrónomo que te dice si corres o te retrasas).
 6. Banda que reacciona, tomas, "guárdame eso", cuaderno de riffs, tablatura automática, doblar guitarras.
 
 ## Estructura
@@ -41,5 +45,5 @@ Proyecto aparte: **no se cruza con otros proyectos** (ni Clawdy, ni el mar evolu
 - `third_party/asiosdk/` — cabeceras del ASIO SDK (GPLv3).
 - `index.html` — banco de pruebas (de momento es la portada).
 - `src/nucleo/` — piezas compartidas: `entrada.js` (abrir la interfaz y elegir canal), `afinador.js` (detección de nota), `notas.js`.
-- `practica.html` + `practica/` — práctica diaria: `app.js`, `dibujo.js` (tabs y acordes), `metronomo.js`, `GUIA.md` (reglas para generarla), `validar.py`, `indice.json`, `dias/`.
+- `aprender.html` + `aprender/` — problemas y clases (ver arriba). `practica.html` redirige aquí.
 - `docs/` — guías para el usuario (configurar la Scarlett en Windows).

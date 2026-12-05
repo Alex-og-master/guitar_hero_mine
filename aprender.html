@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprender · Estudio de guitarra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23f0a636%22 stroke=%22%231d1712%22 stroke-width=%223%22/%3E%3Cpath d=%22M16 6v16%22 stroke=%22%231d1712%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<style>
+  :root { --fondo:#1d1712; --madera:#2a211a; --papel:#efe6d4; --tinta:#1d1712; --ambar:#f0a636; --verde:#7fbf6a; --rojo:#e0533d; --gris:#8a7e6d; --borde:2px solid var(--tinta); }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; color:var(--papel);
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 3px, transparent 3px 11px), radial-gradient(ellipse at top, #3a2c20, var(--fondo) 70%);
+    font: 16px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+  header, #vista { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 22px; }
+  header small { font: 600 12px/1.2 ui-monospace,Consolas,monospace; letter-spacing:3px; text-transform:uppercase; color:var(--ambar); }
+  .cabecera { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  h1 { margin: 4px 0 0; font-size: 34px; }
+  .marcador { display:flex; gap:10px; }
+  .pastilla { font:600 13px ui-monospace,Consolas,monospace; background:var(--madera); border:1.5px solid #5a4a3a; border-radius:20px; padding:4px 12px; }
+  .pastilla b { color:var(--ambar); }
+  .barra-conexion { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 10px; padding:10px 12px; background:var(--madera); border:1.5px solid #5a4a3a; border-radius:6px; }
+  .conexion { font:13px ui-monospace,Consolas,monospace; }
+  .conexion.ok::before { content:"● "; color:var(--verde); }
+  .parpadeo { animation: parpadeo .3s 4 alternate; }
+  @keyframes parpadeo { to { color: var(--ambar); } }
+  select, button { font:inherit; font-size:15px; color:var(--tinta); background:#fffaf0; border:var(--borde); border-radius:4px; padding:6px 12px; cursor:pointer; box-shadow:2px 2px 0 var(--tinta); }
+  select { box-shadow:none; max-width: 260px; }
+  button:active { transform:translate(2px,2px); box-shadow:none; }
+  button.principal, button.on { background:var(--ambar); font-weight:700; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  nav { display:flex; gap:8px; margin: 6px 0 16px; }
+  nav button { font-size:17px; padding:8px 18px; }
+  #ajustes { margin-left:auto; }
+
+  .temas { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .tema small { font: 12px ui-monospace,Consolas,monospace; opacity:.75; }
+  .modos { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px; }
+  .ayuda { color:#b5a891; font-size:14px; }
+  .contrarreloj { font:700 18px ui-monospace,Consolas,monospace; color:var(--ambar); margin-bottom:14px; }
+
+  .problema, .clase-texto { background:var(--papel); color:var(--tinta); border:var(--borde); border-radius:6px; box-shadow:5px 5px 0 #000a; padding:18px 20px; margin-bottom:20px; }
+  .problema h2, .clase-texto h2 { margin:6px 0 4px; font-size:24px; }
+  .problema-cabeza { display:flex; flex-wrap:wrap; gap:6px; }
+  .etq { font:600 12px ui-monospace,Consolas,monospace; border:1.5px solid var(--tinta); border-radius:3px; padding:1px 7px; background:#fffaf0; }
+  .etq.tipo { background:var(--ambar); }
+  .enunciado { font-size:17px; margin:6px 0 12px; }
+  .visual { overflow-x:auto; margin:8px 0; }
+  .acciones { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0 4px; }
+  .pista { background:#fff1c9; border-left:4px solid var(--ambar); padding:6px 10px; font-size:15px; }
+  .pista-suave { color:#5a4e40; font-style:italic; }
+  .solucion { font:700 17px ui-monospace,Consolas,monospace; }
+  .vivo { display:grid; grid-template-columns: 120px 1fr; gap:6px 14px; align-items:center; margin-top:12px; padding-top:12px; border-top:1.5px dashed #b5a891; }
+  .nivel { height:12px; border:1.5px solid var(--tinta); border-radius:3px; background:var(--fondo); overflow:hidden; }
+  .nivel-barra { height:100%; width:0; background:linear-gradient(90deg,var(--verde),var(--ambar) 80%,var(--rojo)); transition:width .05s; }
+  .estado-escucha { font:14px ui-monospace,Consolas,monospace; color:#5a4e40; }
+  .oidas { grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:6px; min-height: 28px; }
+  .chip { font:700 14px ui-monospace,Consolas,monospace; border:1.5px solid var(--tinta); border-radius:14px; padding:2px 10px; background:#fffaf0; }
+  .chip.bien { background:#d9efcf; } .chip.mal { background:#f6c9bf; }
+  .resultado { margin-top:12px; }
+  .resultado.bien, .resultado.mal { padding:12px 14px; border-radius:6px; border:var(--borde); }
+  .resultado.bien { background:#d9efcf; } .resultado.mal { background:#f6d5cc; }
+  .resultado-texto { font-size:18px; font-weight:700; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .cambio { font:700 14px ui-monospace,Consolas,monospace; border-radius:12px; padding:2px 9px; border:1.5px solid var(--tinta); }
+  .cambio.sube { background:var(--verde); } .cambio.baja { background:#f19a88; }
+  .explicacion { margin:8px 0 0; }
+
+  .patron-ritmo { display:flex; gap:6px; margin:8px 0; }
+  .casilla { width:52px; text-align:center; border:var(--borde); border-radius:5px; background:#fffaf0; padding:4px 0; }
+  .casilla b { display:block; font-size:22px; line-height:1.1; color:#b5a891; }
+  .casilla.toca b { color:var(--tinta); }
+  .casilla small { font:12px ui-monospace,Consolas,monospace; }
+  .casilla.ahora { background:var(--ambar); }
+  .errores-ritmo { display:flex; gap:10px; margin:10px 0 0; padding:10px 0; position:relative; }
+  .punto-ritmo { width:14px; height:14px; border-radius:50%; border:1.5px solid var(--tinta); transform:translateX(var(--desvio,0)); }
+  .punto-ritmo.justo { background:var(--verde); } .punto-ritmo.lejos { background:var(--ambar); } .punto-ritmo.falta { background:transparent; border-style:dashed; }
+
+  .medidor-bend { margin:10px 0; max-width:560px; }
+  .mb-escala { display:flex; justify-content:space-between; font:12px ui-monospace,Consolas,monospace; color:#5a4e40; }
+  .mb-pista { position:relative; height:26px; border:var(--borde); border-radius:4px; background:#fffaf0; }
+  .mb-objetivo { position:absolute; top:-2px; bottom:-2px; width:18px; margin-left:-9px; background:#bfe3b0; border-left:2px solid #4a8a3a; border-right:2px solid #4a8a3a; }
+  .mb-aguja { position:absolute; top:-6px; bottom:-6px; width:4px; margin-left:-2px; background:var(--rojo); left:0; transition:left .05s; }
+
+  svg.tab, svg.acorde, svg.mastil { display:block; background:#fffaf0; border:1.5px solid var(--tinta); border-radius:4px; }
+  .tab-linea { stroke:#8a7e6d; stroke-width:1; } .tab-barra { stroke:var(--tinta); stroke-width:1.5; }
+  .tab-cuerda { font:600 11px ui-monospace,Consolas,monospace; fill:#5a4e40; } .tab-fondo { fill:#fffaf0; }
+  .tab-nota { font:700 13px ui-monospace,Consolas,monospace; fill:var(--tinta); } .tab-simbolo { font:italic 12px ui-monospace,Consolas,monospace; fill:#a0522d; }
+  .acordes { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .acorde-nombre { font:700 13px ui-monospace,Consolas,monospace; fill:var(--tinta); } .acorde-linea { stroke:var(--tinta); stroke-width:1.2; }
+  .acorde-cejuela, .acorde-dedo { fill:var(--tinta); } .acorde-traste, .acorde-marca { font:600 11px ui-monospace,Consolas,monospace; fill:var(--tinta); }
+  .acorde-aire { fill:none; stroke:var(--tinta); stroke-width:1.5; }
+  .mastil-traste { stroke:#8a7e6d; stroke-width:2; } .mastil-cejuela { fill:var(--tinta); }
+  .mastil-cuerda { stroke:#6b5d4c; } .mastil-cuerda.resaltada { stroke:var(--ambar); stroke-width:4 !important; }
+  .mastil-nombre { font:600 11px ui-monospace,Consolas,monospace; fill:#5a4e40; } .mastil-nombre.resaltada { fill:var(--tinta); font-weight:800; }
+  .mastil-numero { font:11px ui-monospace,Consolas,monospace; fill:#8a7e6d; } .mastil-punto { fill:#e2d6bf; }
+  .mastil-marca { fill:var(--verde); stroke:var(--tinta); stroke-width:1.5; } .mastil-etiqueta { font:700 12px ui-monospace,Consolas,monospace; fill:var(--tinta); }
+  .tab-titulo { font:600 13px ui-monospace,Consolas,monospace; margin:10px 0 2px; color:#5a4e40; }
+  .tabs { overflow-x:auto; }
+
+  .grupo-clases h2 { font-size:19px; margin:18px 0 8px; }
+  .fila-clases { display:flex; flex-wrap:wrap; gap:12px; }
+  .clase { display:flex; flex-direction:column; gap:2px; width:210px; padding:12px 14px; background:var(--papel); color:var(--tinta); border:var(--borde); border-radius:6px; box-shadow:4px 4px 0 #000a; text-decoration:none; }
+  .clase small { font:600 11px ui-monospace,Consolas,monospace; color:#5a4e40; text-transform:uppercase; letter-spacing:1px; }
+  .clase span { font-size:13px; color:#5a4e40; }
+  .clase.hecha { background:#d9efcf; } .clase.cerrada { opacity:.5; }
+  .tema-clase { display:block; margin-top:10px; font:600 12px ui-monospace,Consolas,monospace; color:#5a4e40; text-transform:uppercase; letter-spacing:1px; }
+  .avance { font:600 14px ui-monospace,Consolas,monospace; color:var(--ambar); margin:0 0 8px; }
+  footer { max-width:980px; margin:0 auto; padding:10px 20px 40px; color:#b5a891; font-size:14px; }
+  footer a { color:var(--ambar); }
+  @media (max-width:640px) { .vivo { grid-template-columns:1fr; } .casilla { width:36px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="cabecera">
+    <div><small>Estudio de guitarra</small><h1>Aprender</h1></div>
+    <div class="marcador">
+      <span class="pastilla">Puntos: <b id="puntos">800</b></span>
+      <span class="pastilla">Racha: <b id="racha">0</b></span>
+    </div>
+  </div>
+  <div class="barra-conexion">
+    <button id="conectar" class="principal">🎸 Conectar la guitarra</button>
+    <select id="dispositivo" hidden></select>
+    <select id="canal" hidden>
+      <option value="izquierdo">Entrada 1 (guitarra)</option>
+      <option value="derecho">Entrada 2</option>
+      <option value="mezcla">Las dos</option>
+    </select>
+    <span id="estadoConexion" class="conexion">Sin conectar: la página necesita oírte para corregir.</span>
+  </div>
+  <nav>
+    <button data-vista="problemas">Problemas</button>
+    <button data-vista="clases">Clases</button>
+    <button id="ajustes" title="Volver a medir el retraso para los problemas de ritmo">⚙ Calibrar ritmo</button>
+  </nav>
+</header>
+<main id="vista"></main>
+<footer>Tu puntuación y tus clases se guardan en este navegador. Cada mañana se añaden problemas nuevos.
+  · <a href="index.html">Banco de pruebas</a> · <a href="https://github.com/Alex-og-master/guitar_hero_mine/releases/download/ampli/Ampli.exe">Descargar el Ampli</a></footer>
+<script type="module" src="aprender/app.js"></script>
+</body>
+</html>

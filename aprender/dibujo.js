@@ -90,3 +90,36 @@ export function dibujarAcorde({ nombre, trastes, cejilla }) {
   });
   return svg;
 }
+
+/**
+ * Mástil (trastes 0–12) visto como en una tab: 1.ª cuerda arriba.
+ * opciones: { resaltar: nº de cuerda a destacar, marcas: [{cuerda, traste, texto, color}] }
+ */
+export function dibujarMastil({ resaltar = null, marcas = [], trastes = 12 } = {}) {
+  const sep = 54, alto = 16, x0 = 34, y0 = 16;
+  const W = x0 + sep * trastes + 16, H = y0 * 2 + alto * 5 + 12;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'mastil', role: 'img' });
+  // Puntos de referencia del mástil
+  for (const t of [3, 5, 7, 9]) svg.append(el('circle', { cx: x0 + (t - 0.5) * sep, cy: y0 + 2.5 * alto, r: 5, class: 'mastil-punto' }));
+  svg.append(el('circle', { cx: x0 + 11.5 * sep, cy: y0 + 1.5 * alto, r: 5, class: 'mastil-punto' }));
+  svg.append(el('circle', { cx: x0 + 11.5 * sep, cy: y0 + 3.5 * alto, r: 5, class: 'mastil-punto' }));
+  // Trastes
+  svg.append(el('rect', { x: x0 - 4, y: y0, width: 5, height: alto * 5, class: 'mastil-cejuela' }));
+  for (let t = 1; t <= trastes; t++) {
+    svg.append(el('line', { x1: x0 + t * sep, y1: y0, x2: x0 + t * sep, y2: y0 + alto * 5, class: 'mastil-traste' }));
+    svg.append(el('text', { x: x0 + (t - 0.5) * sep, y: H - 4, 'text-anchor': 'middle', class: 'mastil-numero' }, String(t)));
+  }
+  // Cuerdas
+  ['e', 'B', 'G', 'D', 'A', 'E'].forEach((n, i) => {
+    const y = y0 + i * alto, c = i + 1;
+    svg.append(el('text', { x: 4, y: y + 4, class: 'mastil-nombre' + (resaltar === c ? ' resaltada' : '') }, `${c} ${n}`));
+    svg.append(el('line', { x1: x0, y1: y, x2: x0 + trastes * sep, y2: y, class: 'mastil-cuerda' + (resaltar === c ? ' resaltada' : ''),
+                            'stroke-width': 0.8 + i * 0.35 }));
+  });
+  for (const m of marcas) {
+    const cx = m.traste === 0 ? x0 - 16 : x0 + (m.traste - 0.5) * sep, cy = y0 + (m.cuerda - 1) * alto;
+    svg.append(el('circle', { cx, cy, r: 8, class: 'mastil-marca', style: m.color ? `fill:${m.color}` : '' }));
+    if (m.texto) svg.append(el('text', { x: cx, y: cy - 11, 'text-anchor': 'middle', class: 'mastil-etiqueta' }, m.texto));
+  }
+  return svg;
+}

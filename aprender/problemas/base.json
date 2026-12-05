@@ -1,0 +1,860 @@
+[
+ {
+  "id": "es-001",
+  "tipo": "secuencia",
+  "tema": "escalas",
+  "dificultad": 800,
+  "titulo": "Pentatónica de La menor, subiendo",
+  "enunciado": "Toca la pentatónica de La menor en la 1.ª posición, de la 6.ª a la 1.ª cuerda, nota a nota.",
+  "tab": [
+   "e|-------------|---------5-8-|",
+   "B|-------------|-----5-8-----|",
+   "G|-------------|-5-7---------|",
+   "D|---------5-7-|-------------|",
+   "A|-----5-7-----|-------------|",
+   "E|-5-8---------|-------------|"
+  ],
+  "pista": "Dedo 1 en el traste 5 y dedo 4 (meñique) en el 8. En la 4.ª, 3.ª y 2.ª, el dedo 3 hace el traste 7.",
+  "explicacion": "Esta forma es la base de casi todos los solos de rock y blues en La."
+ },
+ {
+  "id": "es-002",
+  "tipo": "secuencia",
+  "tema": "escalas",
+  "dificultad": 850,
+  "titulo": "Pentatónica de La menor, bajando",
+  "enunciado": "Ahora de vuelta: de la 1.ª cuerda a la 6.ª.",
+  "tab": [
+   "e|-8-5---------|-------------|",
+   "B|-----8-5-----|-------------|",
+   "G|---------7-5-|-------------|",
+   "D|-------------|-7-5---------|",
+   "A|-------------|-----7-5-----|",
+   "E|-------------|---------8-5-|"
+  ],
+  "pista": "Empieza en el traste 8 de la 1.ª con el meñique."
+ },
+ {
+  "id": "es-003",
+  "tipo": "secuencia",
+  "tema": "escalas",
+  "dificultad": 1150,
+  "titulo": "Pentatónica a 80 bpm",
+  "enunciado": "La pentatónica de La menor subiendo, en corcheas a 80 bpm (2 notas por clic) o más rápido.",
+  "tab": [
+   "e|-------------|---------5-8-|",
+   "B|-------------|-----5-8-----|",
+   "G|-------------|-5-7---------|",
+   "D|---------5-7-|-------------|",
+   "A|-----5-7-----|-------------|",
+   "E|-5-8---------|-------------|"
+  ],
+  "bpm": 80,
+  "bpm_minimo": 80,
+  "notas_por_tiempo": 2,
+  "pista": "Púa alterna: abajo, arriba, abajo, arriba. Pon el metrónomo y sube poco a poco."
+ },
+ {
+  "id": "es-004",
+  "tipo": "secuencia",
+  "tema": "escalas",
+  "dificultad": 900,
+  "titulo": "Escala de Do mayor (una octava)",
+  "enunciado": "Do Re Mi Fa Sol La Si Do, con cuerdas al aire, desde el Do de la 5.ª cuerda.",
+  "tab": [
+   "e|-----------------|",
+   "B|-------------0-1-|",
+   "G|---------0-2-----|",
+   "D|---0-2-3---------|",
+   "A|-3---------------|",
+   "E|-----------------|"
+  ],
+  "pista": "El Fa está en el traste 3 de la 4.ª cuerda y el Do final en el traste 1 de la 2.ª."
+ },
+ {
+  "id": "es-005",
+  "tipo": "secuencia",
+  "tema": "escalas",
+  "dificultad": 750,
+  "titulo": "Pentatónica de Mi menor con cuerdas al aire",
+  "enunciado": "La pentatónica más fácil: con cuerdas al aire, de la 6.ª a la 1.ª.",
+  "tab": [
+   "e|-------------|---------0-3-|",
+   "B|-------------|-----0-3-----|",
+   "G|-------------|-0-2---------|",
+   "D|---------0-2-|-------------|",
+   "A|-----0-2-----|-------------|",
+   "E|-0-3---------|-------------|"
+  ]
+ },
+ {
+  "id": "es-006",
+  "tipo": "secuencia",
+  "tema": "escalas",
+  "dificultad": 1050,
+  "titulo": "Escala de blues de La",
+  "enunciado": "La pentatónica con la «blue note»: el traste 6 de la 5.ª cuerda y el 8 de la 3.ª.",
+  "tab": [
+   "e|---------------|-----------5-|",
+   "B|---------------|-------5-8---|",
+   "G|---------------|-5-7-8-------|",
+   "D|-----------5-7-|-------------|",
+   "A|-----5-6-7-----|-------------|",
+   "E|-5-8-----------|-------------|"
+  ],
+  "explicacion": "La blue note es la que da ese sabor tenso y triste del blues."
+ },
+ {
+  "id": "es-007",
+  "tipo": "secuencia",
+  "tema": "escalas",
+  "dificultad": 1000,
+  "titulo": "Pentatónica de Sol mayor",
+  "enunciado": "Pentatónica mayor de Sol en la 2.ª posición, subiendo.",
+  "tab": [
+   "e|-------------|---------3-5-|",
+   "B|-------------|-----3-5-----|",
+   "G|-------------|-2-4---------|",
+   "D|---------2-5-|-------------|",
+   "A|-----2-5-----|-------------|",
+   "E|-3-5---------|-------------|"
+  ]
+ },
+ {
+  "id": "ar-001",
+  "tipo": "secuencia",
+  "tema": "acordes",
+  "dificultad": 850,
+  "titulo": "Arpegio de Do mayor",
+  "enunciado": "Pon el acorde de Do mayor y toca sus cuerdas una a una, de grave a agudo.",
+  "tab": [
+   "e|---------0-|",
+   "B|-------1---|",
+   "G|-----0-----|",
+   "D|---2-------|",
+   "A|-3---------|",
+   "E|-----------|"
+  ],
+  "pista": "Deja el acorde pisado entero y que cada cuerda siga sonando."
+ },
+ {
+  "id": "ar-002",
+  "tipo": "secuencia",
+  "tema": "acordes",
+  "dificultad": 850,
+  "titulo": "Arpegio de Sol mayor",
+  "enunciado": "Pon el acorde de Sol mayor y toca sus cuerdas una a una, de grave a agudo.",
+  "tab": [
+   "e|-----------3-|",
+   "B|---------0---|",
+   "G|-------0-----|",
+   "D|-----0-------|",
+   "A|---2---------|",
+   "E|-3-----------|"
+  ],
+  "pista": "Deja el acorde pisado entero y que cada cuerda siga sonando."
+ },
+ {
+  "id": "ar-003",
+  "tipo": "secuencia",
+  "tema": "acordes",
+  "dificultad": 800,
+  "titulo": "Arpegio de La menor",
+  "enunciado": "Pon el acorde de La menor y toca sus cuerdas una a una, de grave a agudo.",
+  "tab": [
+   "e|---------0-|",
+   "B|-------1---|",
+   "G|-----2-----|",
+   "D|---2-------|",
+   "A|-0---------|",
+   "E|-----------|"
+  ],
+  "pista": "Deja el acorde pisado entero y que cada cuerda siga sonando."
+ },
+ {
+  "id": "ar-004",
+  "tipo": "secuencia",
+  "tema": "acordes",
+  "dificultad": 900,
+  "titulo": "Arpegio de Re mayor",
+  "enunciado": "Pon el acorde de Re mayor y toca sus cuerdas una a una, de grave a agudo.",
+  "tab": [
+   "e|-------2-|",
+   "B|-----3---|",
+   "G|---2-----|",
+   "D|-0-------|",
+   "A|---------|",
+   "E|---------|"
+  ],
+  "pista": "Deja el acorde pisado entero y que cada cuerda siga sonando."
+ },
+ {
+  "id": "ar-005",
+  "tipo": "secuencia",
+  "tema": "acordes",
+  "dificultad": 750,
+  "titulo": "Arpegio de Mi menor",
+  "enunciado": "Pon el acorde de Mi menor y toca sus cuerdas una a una, de grave a agudo.",
+  "tab": [
+   "e|-----------0-|",
+   "B|---------0---|",
+   "G|-------0-----|",
+   "D|-----2-------|",
+   "A|---2---------|",
+   "E|-0-----------|"
+  ],
+  "pista": "Deja el acorde pisado entero y que cada cuerda siga sonando."
+ },
+ {
+  "id": "fr-001",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 800,
+  "titulo": "Riff de rock en Mi",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Rock / Estilo AC/DC.",
+  "tab": [
+   "e|---------------|",
+   "B|---------------|",
+   "G|---------------|",
+   "D|---------------|",
+   "A|---------------|",
+   "E|-0-0-3-0-5-3-0-|"
+  ],
+  "sonido": "Rock / Estilo AC/DC",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "fr-002",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 950,
+  "titulo": "Riff de blues en La",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Blues / Blues sucio.",
+  "tab": [
+   "e|-----------------|",
+   "B|-----------------|",
+   "G|-----------------|",
+   "D|-----2---4---2---|",
+   "A|-0-0---0---0---3-|",
+   "E|-----------------|"
+  ],
+  "sonido": "Blues / Blues sucio",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "fr-003",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 950,
+  "titulo": "Riff grave en Re",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Hard rock / Hard rock.",
+  "tab": [
+   "e|-----------------|",
+   "B|-----------------|",
+   "G|-----------------|",
+   "D|-0-0-3-5-3-0-----|",
+   "A|-------------3-5-|",
+   "E|-----------------|"
+  ],
+  "sonido": "Hard rock / Hard rock",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "fr-004",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 1000,
+  "titulo": "Melodía en Do",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Limpio / Cristalino.",
+  "tab": [
+   "e|-----0-----------|",
+   "B|-1-3---3-1-------|",
+   "G|-----------2-0-2-|",
+   "D|-----------------|",
+   "A|-----------------|",
+   "E|-----------------|"
+  ],
+  "sonido": "Limpio / Cristalino",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "fr-005",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 1050,
+  "titulo": "Riff metalero en Mi",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Metal / Metal moderno.",
+  "tab": [
+   "e|-----------------|",
+   "B|-----------------|",
+   "G|-----------------|",
+   "D|-----------------|",
+   "A|-----------------|",
+   "E|-0-0-1-0-0-3-2-1-|"
+  ],
+  "sonido": "Metal / Metal moderno",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "fr-006",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 1100,
+  "titulo": "Frase de solo en La",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Hard rock / Solos con sustain.",
+  "tab": [
+   "e|-----------------|",
+   "B|-8-5-------------|",
+   "G|-----7-5---------|",
+   "D|---------7-5-----|",
+   "A|-------------7-5-|",
+   "E|-----------------|"
+  ],
+  "sonido": "Hard rock / Solos con sustain",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "fr-007",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 1150,
+  "titulo": "Riff funky en Mi",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Limpio / Funk.",
+  "tab": [
+   "e|-----------------|",
+   "B|-----------------|",
+   "G|-----2-------4-2-|",
+   "D|-2-2---2---2-----|",
+   "A|---------2-------|",
+   "E|-----------------|"
+  ],
+  "sonido": "Limpio / Funk",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "fr-008",
+  "tipo": "secuencia",
+  "tema": "frases",
+  "dificultad": 1250,
+  "titulo": "Frase cruzando cuerdas",
+  "enunciado": "Toca este riff nota a nota. Sonido sugerido en el Ampli: Rock / Indie.",
+  "tab": [
+   "e|-----5-------5---|",
+   "B|---5---5---8---8-|",
+   "G|-5-------7-------|",
+   "D|-----------------|",
+   "A|-----------------|",
+   "E|-----------------|"
+  ],
+  "sonido": "Rock / Indie",
+  "pista": "Ve despacio: aquí cuenta que todas las notas sean las correctas, no la velocidad."
+ },
+ {
+  "id": "li-001",
+  "tipo": "secuencia",
+  "tema": "tecnica",
+  "dificultad": 1000,
+  "titulo": "Ligado ascendente 5-7",
+  "enunciado": "Toca la primera nota con púa y las demás solo con la mano izquierda (h = martillo, p = tirón).",
+  "tab": [
+   "e|------|",
+   "B|------|",
+   "G|-5h-7-|",
+   "D|------|",
+   "A|------|",
+   "E|------|"
+  ],
+  "pista": "Martillo: golpea fuerte con la punta del dedo. Tirón: tira de la cuerda hacia abajo al soltar."
+ },
+ {
+  "id": "li-002",
+  "tipo": "secuencia",
+  "tema": "tecnica",
+  "dificultad": 1050,
+  "titulo": "Ligado descendente 8-5",
+  "enunciado": "Toca la primera nota con púa y las demás solo con la mano izquierda (h = martillo, p = tirón).",
+  "tab": [
+   "e|------|",
+   "B|-8p-5-|",
+   "G|------|",
+   "D|------|",
+   "A|------|",
+   "E|------|"
+  ],
+  "pista": "Martillo: golpea fuerte con la punta del dedo. Tirón: tira de la cuerda hacia abajo al soltar."
+ },
+ {
+  "id": "li-003",
+  "tipo": "secuencia",
+  "tema": "tecnica",
+  "dificultad": 1150,
+  "titulo": "Martillo y tirón 5-7-5",
+  "enunciado": "Toca la primera nota con púa y las demás solo con la mano izquierda (h = martillo, p = tirón).",
+  "tab": [
+   "e|---------|",
+   "B|---------|",
+   "G|-5h-7p-5-|",
+   "D|---------|",
+   "A|---------|",
+   "E|---------|"
+  ],
+  "pista": "Martillo: golpea fuerte con la punta del dedo. Tirón: tira de la cuerda hacia abajo al soltar."
+ },
+ {
+  "id": "li-004",
+  "tipo": "secuencia",
+  "tema": "tecnica",
+  "dificultad": 1300,
+  "titulo": "Trino 5-7-5-7",
+  "enunciado": "Toca la primera nota con púa y las demás solo con la mano izquierda (h = martillo, p = tirón).",
+  "tab": [
+   "e|-5h-7p-5h-7-|",
+   "B|------------|",
+   "G|------------|",
+   "D|------------|",
+   "A|------------|",
+   "E|------------|"
+  ],
+  "pista": "Martillo: golpea fuerte con la punta del dedo. Tirón: tira de la cuerda hacia abajo al soltar."
+ },
+ {
+  "id": "be-001",
+  "tipo": "bend",
+  "tema": "tecnica",
+  "dificultad": 900,
+  "titulo": "Bend de medio tono (cuerda 2, traste 8)",
+  "enunciado": "Toca el traste 8 de la 2.ª cuerda y estírala medio tono hasta que suene Sol♯. Aguanta arriba un momento.",
+  "objetivo": {
+   "cuerda": 2,
+   "traste": 8,
+   "semitonos": 1
+  },
+  "tab": [
+   "e|----|",
+   "B|-8b-|",
+   "G|----|",
+   "D|----|",
+   "A|----|",
+   "E|----|"
+  ],
+  "pista": "Empuja con 2 o 3 dedos a la vez (el 3 apoyado por el 2 y el 1) y gira la muñeca, no solo el dedo."
+ },
+ {
+  "id": "be-002",
+  "tipo": "bend",
+  "tema": "tecnica",
+  "dificultad": 1000,
+  "titulo": "Bend de un tono (cuerda 3, traste 7)",
+  "enunciado": "Toca el traste 7 de la 3.ª cuerda y estírala un tono hasta que suene Mi. Aguanta arriba un momento.",
+  "objetivo": {
+   "cuerda": 3,
+   "traste": 7,
+   "semitonos": 2
+  },
+  "tab": [
+   "e|----|",
+   "B|----|",
+   "G|-7b-|",
+   "D|----|",
+   "A|----|",
+   "E|----|"
+  ],
+  "pista": "Empuja con 2 o 3 dedos a la vez (el 3 apoyado por el 2 y el 1) y gira la muñeca, no solo el dedo."
+ },
+ {
+  "id": "be-003",
+  "tipo": "bend",
+  "tema": "tecnica",
+  "dificultad": 1100,
+  "titulo": "Bend de un tono (cuerda 2, traste 10)",
+  "enunciado": "Toca el traste 10 de la 2.ª cuerda y estírala un tono hasta que suene Si. Aguanta arriba un momento.",
+  "objetivo": {
+   "cuerda": 2,
+   "traste": 10,
+   "semitonos": 2
+  },
+  "tab": [
+   "e|-----|",
+   "B|-10b-|",
+   "G|-----|",
+   "D|-----|",
+   "A|-----|",
+   "E|-----|"
+  ],
+  "pista": "Empuja con 2 o 3 dedos a la vez (el 3 apoyado por el 2 y el 1) y gira la muñeca, no solo el dedo."
+ },
+ {
+  "id": "be-004",
+  "tipo": "bend",
+  "tema": "tecnica",
+  "dificultad": 1150,
+  "titulo": "Bend de un tono (cuerda 3, traste 9)",
+  "enunciado": "Toca el traste 9 de la 3.ª cuerda y estírala un tono hasta que suene Fa♯. Aguanta arriba un momento.",
+  "objetivo": {
+   "cuerda": 3,
+   "traste": 9,
+   "semitonos": 2
+  },
+  "tab": [
+   "e|----|",
+   "B|----|",
+   "G|-9b-|",
+   "D|----|",
+   "A|----|",
+   "E|----|"
+  ],
+  "pista": "Empuja con 2 o 3 dedos a la vez (el 3 apoyado por el 2 y el 1) y gira la muñeca, no solo el dedo."
+ },
+ {
+  "id": "be-005",
+  "tipo": "bend",
+  "tema": "tecnica",
+  "dificultad": 1000,
+  "titulo": "Bend de medio tono (cuerda 1, traste 8)",
+  "enunciado": "Toca el traste 8 de la 1.ª cuerda y estírala medio tono hasta que suene Do♯. Aguanta arriba un momento.",
+  "objetivo": {
+   "cuerda": 1,
+   "traste": 8,
+   "semitonos": 1
+  },
+  "tab": [
+   "e|-8b-|",
+   "B|----|",
+   "G|----|",
+   "D|----|",
+   "A|----|",
+   "E|----|"
+  ],
+  "pista": "Empuja con 2 o 3 dedos a la vez (el 3 apoyado por el 2 y el 1) y gira la muñeca, no solo el dedo."
+ },
+ {
+  "id": "be-006",
+  "tipo": "bend",
+  "tema": "tecnica",
+  "dificultad": 950,
+  "titulo": "Bend de medio tono (cuerda 3, traste 5)",
+  "enunciado": "Toca el traste 5 de la 3.ª cuerda y estírala medio tono hasta que suene Do♯. Aguanta arriba un momento.",
+  "objetivo": {
+   "cuerda": 3,
+   "traste": 5,
+   "semitonos": 1
+  },
+  "tab": [
+   "e|----|",
+   "B|----|",
+   "G|-5b-|",
+   "D|----|",
+   "A|----|",
+   "E|----|"
+  ],
+  "pista": "Empuja con 2 o 3 dedos a la vez (el 3 apoyado por el 2 y el 1) y gira la muñeca, no solo el dedo."
+ },
+ {
+  "id": "ac-001",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 600,
+  "titulo": "Toca Mi menor",
+  "enunciado": "Pon el acorde de Mi menor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Mi",
+   "calidad": "menor",
+   "trastes": "022000"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-002",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 650,
+  "titulo": "Toca Mi mayor",
+  "enunciado": "Pon el acorde de Mi mayor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Mi",
+   "calidad": "mayor",
+   "trastes": "022100"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-003",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 650,
+  "titulo": "Toca La menor",
+  "enunciado": "Pon el acorde de La menor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "La",
+   "calidad": "menor",
+   "trastes": "x02210"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-004",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 700,
+  "titulo": "Toca La mayor",
+  "enunciado": "Pon el acorde de La mayor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "La",
+   "calidad": "mayor",
+   "trastes": "x02220"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-005",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 750,
+  "titulo": "Toca Re mayor",
+  "enunciado": "Pon el acorde de Re mayor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Re",
+   "calidad": "mayor",
+   "trastes": "xx0232"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-006",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 750,
+  "titulo": "Toca Do mayor",
+  "enunciado": "Pon el acorde de Do mayor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Do",
+   "calidad": "mayor",
+   "trastes": "x32010"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-007",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 750,
+  "titulo": "Toca Sol mayor",
+  "enunciado": "Pon el acorde de Sol mayor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Sol",
+   "calidad": "mayor",
+   "trastes": "320003"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-008",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 800,
+  "titulo": "Toca Re menor",
+  "enunciado": "Pon el acorde de Re menor y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Re",
+   "calidad": "menor",
+   "trastes": "xx0231"
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-009",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 1100,
+  "titulo": "Toca Fa con cejilla",
+  "enunciado": "Pon el acorde de Fa con cejilla y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Fa",
+   "calidad": "mayor",
+   "trastes": "133211",
+   "cejilla": 1
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ac-010",
+  "tipo": "acorde",
+  "tema": "acordes",
+  "dificultad": 1200,
+  "titulo": "Toca Si menor con cejilla",
+  "enunciado": "Pon el acorde de Si menor con cejilla y rasguea una vez, que suenen todas las cuerdas que tocan.",
+  "objetivo": {
+   "raiz": "Si",
+   "calidad": "menor",
+   "trastes": "x24432",
+   "cejilla": 2
+  },
+  "mostrar": "diagrama",
+  "pista": "Si no sale, toca cuerda a cuerda y busca la que suena apagada."
+ },
+ {
+  "id": "ao-001",
+  "tipo": "acorde",
+  "tema": "oido",
+  "dificultad": 1450,
+  "titulo": "¿Qué acorde suena?",
+  "enunciado": "Escucha el acorde y tócalo. Es un acorde abierto de los básicos (mayor o menor).",
+  "objetivo": {
+   "raiz": "Do",
+   "calidad": "mayor",
+   "trastes": "x32010"
+  },
+  "mostrar": "oido",
+  "pista": "Primero decide si suena alegre (mayor) o triste (menor). Luego busca la nota más grave."
+ },
+ {
+  "id": "ao-002",
+  "tipo": "acorde",
+  "tema": "oido",
+  "dificultad": 1400,
+  "titulo": "¿Qué acorde suena?",
+  "enunciado": "Escucha el acorde y tócalo. Es un acorde abierto de los básicos (mayor o menor).",
+  "objetivo": {
+   "raiz": "La",
+   "calidad": "menor",
+   "trastes": "x02210"
+  },
+  "mostrar": "oido",
+  "pista": "Primero decide si suena alegre (mayor) o triste (menor). Luego busca la nota más grave."
+ },
+ {
+  "id": "ao-003",
+  "tipo": "acorde",
+  "tema": "oido",
+  "dificultad": 1500,
+  "titulo": "¿Qué acorde suena?",
+  "enunciado": "Escucha el acorde y tócalo. Es un acorde abierto de los básicos (mayor o menor).",
+  "objetivo": {
+   "raiz": "Sol",
+   "calidad": "mayor",
+   "trastes": "320003"
+  },
+  "mostrar": "oido",
+  "pista": "Primero decide si suena alegre (mayor) o triste (menor). Luego busca la nota más grave."
+ },
+ {
+  "id": "ao-004",
+  "tipo": "acorde",
+  "tema": "oido",
+  "dificultad": 1350,
+  "titulo": "¿Qué acorde suena?",
+  "enunciado": "Escucha el acorde y tócalo. Es un acorde abierto de los básicos (mayor o menor).",
+  "objetivo": {
+   "raiz": "Mi",
+   "calidad": "menor",
+   "trastes": "022000"
+  },
+  "mostrar": "oido",
+  "pista": "Primero decide si suena alegre (mayor) o triste (menor). Luego busca la nota más grave."
+ },
+ {
+  "id": "ri-001",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 700,
+  "titulo": "Negras a 70",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 70 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "x - x - x - x -",
+  "bpm": 70,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ },
+ {
+  "id": "ri-002",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 800,
+  "titulo": "Negras a 90",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 90 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "x - x - x - x -",
+  "bpm": 90,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ },
+ {
+  "id": "ri-003",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 900,
+  "titulo": "Corcheas a 70",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 70 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "x x x x x x x x",
+  "bpm": 70,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ },
+ {
+  "id": "ri-004",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 850,
+  "titulo": "Blanca y negras",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 80 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "x - - - x - x -",
+  "bpm": 80,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ },
+ {
+  "id": "ri-005",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 1000,
+  "titulo": "Negra con corcheas",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 80 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "x - x x x - x x",
+  "bpm": 80,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ },
+ {
+  "id": "ri-006",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 1150,
+  "titulo": "Galope",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 100 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "x - x x x - x x",
+  "bpm": 100,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ },
+ {
+  "id": "ri-007",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 1300,
+  "titulo": "Contratiempo",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 75 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "- x - x - x - x",
+  "bpm": 75,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ },
+ {
+  "id": "ri-008",
+  "tipo": "ritmo",
+  "tema": "ritmo",
+  "dificultad": 1400,
+  "titulo": "Síncopa",
+  "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 85 bpm. Rasgueo apagado o una cuerda al aire, lo que prefieras.",
+  "patron": "x - x - - x x -",
+  "bpm": 85,
+  "compases": 2,
+  "pista": "Cuenta en voz alta «1 y 2 y 3 y 4 y»: cada casilla es una de esas sílabas."
+ }
+]

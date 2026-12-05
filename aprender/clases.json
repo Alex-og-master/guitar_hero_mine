@@ -1,0 +1,435 @@
+[
+ {
+  "id": "mastil-1",
+  "tema": "mastil",
+  "titulo": "Las notas de la 6.ª cuerda",
+  "texto": [
+   "La 6.ª cuerda (la más gorda) al aire es un Mi. Cada traste sube medio tono.",
+   "Las notas naturales son Do, Re, Mi, Fa, Sol, La y Si. Entre todas hay un tono (dos trastes), salvo entre Mi–Fa y Si–Do, que están pegadas (un traste).",
+   "Así, en la 6.ª: Mi (0), Fa (1), Sol (3), La (5), Si (7), Do (8), Re (10) y Mi otra vez en el 12. Conocer esta cuerda te sirve para encontrar cualquier acorde con cejilla."
+  ],
+  "tabs": [
+   {
+    "titulo": "Notas naturales de la 6.ª cuerda",
+    "lineas": [
+     "e|-------------------|",
+     "B|-------------------|",
+     "G|-------------------|",
+     "D|-------------------|",
+     "A|-------------------|",
+     "E|-0-1-3-5-7-8-10-12-|"
+    ]
+   }
+  ],
+  "problemas": [
+   {
+    "generador": "mastil",
+    "cuerda": 6,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 6,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 6,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 6,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 6,
+    "naturales": true,
+    "trasteMax": 12
+   }
+  ],
+  "orden": 1
+ },
+ {
+  "id": "mastil-2",
+  "tema": "mastil",
+  "titulo": "Las notas de la 5.ª cuerda",
+  "texto": [
+   "La 5.ª cuerda al aire es un La. Las mismas reglas: un tono entre naturales, salvo Si–Do y Mi–Fa.",
+   "En la 5.ª: La (0), Si (2), Do (3), Re (5), Mi (7), Fa (8), Sol (10) y La en el 12.",
+   "Con la 6.ª y la 5.ª sabidas ya puedes colocar casi todos los acordes de cejilla y los power chords."
+  ],
+  "tabs": [
+   {
+    "titulo": "Notas naturales de la 5.ª cuerda",
+    "lineas": [
+     "e|-------------------|",
+     "B|-------------------|",
+     "G|-------------------|",
+     "D|-------------------|",
+     "A|-0-2-3-5-7-8-10-12-|",
+     "E|-------------------|"
+    ]
+   }
+  ],
+  "problemas": [
+   {
+    "generador": "mastil",
+    "cuerda": 5,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 5,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 5,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 5,
+    "naturales": true,
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "cuerda": 5,
+    "naturales": true,
+    "trasteMax": 12
+   }
+  ],
+  "orden": 2
+ },
+ {
+  "id": "mastil-3",
+  "tema": "mastil",
+  "titulo": "Sostenidos por todo el mástil",
+  "texto": [
+   "Un sostenido (♯) es medio tono por encima de una nota: Do♯ está un traste después de Do.",
+   "Entre Mi y Fa, y entre Si y Do, no hay sostenido. Todos los demás huecos sí lo tienen.",
+   "Ahora vale cualquier cuerda y cualquier traste hasta el 12."
+  ],
+  "problemas": [
+   {
+    "generador": "mastil",
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "trasteMax": 12
+   },
+   {
+    "generador": "mastil",
+    "trasteMax": 12
+   }
+  ],
+  "orden": 3
+ },
+ {
+  "id": "acordes-1",
+  "tema": "acordes",
+  "titulo": "Tus primeros acordes",
+  "texto": [
+   "Mi menor, Mi mayor y La menor son los acordes más fáciles: casi todo cuerdas al aire.",
+   "Pisa justo detrás del traste (no encima ni en medio), con la punta de los dedos y el dedo bien arqueado para no tocar la cuerda de al lado.",
+   "Cuando suene, el problema te lo dirá. Si no, toca cuerda a cuerda y busca la que suena apagada."
+  ],
+  "acordes": [
+   {
+    "nombre": "Mi menor",
+    "trastes": "022000"
+   },
+   {
+    "nombre": "Mi",
+    "trastes": "022100"
+   },
+   {
+    "nombre": "La menor",
+    "trastes": "x02210"
+   }
+  ],
+  "problemas": [
+   "ac-001",
+   "ac-002",
+   "ac-003",
+   "ar-005"
+  ],
+  "orden": 1
+ },
+ {
+  "id": "acordes-2",
+  "tema": "acordes",
+  "titulo": "La, Re, Do y Sol",
+  "texto": [
+   "Con estos cuatro más los de la clase anterior ya puedes tocar cientos de canciones.",
+   "El Re y el Do son los que más cuestan al principio: en el Re no toques las dos cuerdas graves; en el Do no toques la 6.ª.",
+   "El arpegio del final sirve para comprobar que cada cuerda suena limpia."
+  ],
+  "acordes": [
+   {
+    "nombre": "La",
+    "trastes": "x02220"
+   },
+   {
+    "nombre": "Re",
+    "trastes": "xx0232"
+   },
+   {
+    "nombre": "Do",
+    "trastes": "x32010"
+   },
+   {
+    "nombre": "Sol",
+    "trastes": "320003"
+   }
+  ],
+  "problemas": [
+   "ac-004",
+   "ac-005",
+   "ac-006",
+   "ac-007",
+   "ar-001"
+  ],
+  "orden": 2
+ },
+ {
+  "id": "acordes-3",
+  "tema": "acordes",
+  "titulo": "La cejilla",
+  "texto": [
+   "La cejilla es pisar varias cuerdas con el dedo índice estirado. Es el gran muro del principiante, y se pasa con práctica diaria.",
+   "Truco: gira un poco el índice hacia su lado duro (hacia la cabeza de la guitarra) y tira del brazo hacia atrás en vez de apretar con el pulgar.",
+   "El Re menor de calentamiento no tiene cejilla, pero prepara los dedos."
+  ],
+  "acordes": [
+   {
+    "nombre": "Re menor",
+    "trastes": "xx0231"
+   },
+   {
+    "nombre": "Fa",
+    "trastes": "133211",
+    "cejilla": 1
+   },
+   {
+    "nombre": "Si menor",
+    "trastes": "x24432",
+    "cejilla": 2
+   }
+  ],
+  "problemas": [
+   "ac-008",
+   "ac-009",
+   "ac-010"
+  ],
+  "orden": 3
+ },
+ {
+  "id": "escalas-1",
+  "tema": "escalas",
+  "titulo": "La escala pentatónica",
+  "texto": [
+   "La pentatónica tiene 5 notas y es la escala de los solos de rock y blues: es casi imposible que suene mal.",
+   "Empieza por la de Mi menor con cuerdas al aire y luego pasa a la de La menor en el traste 5, la forma que usarás toda la vida.",
+   "Un dedo por traste: en la de La, dedo 1 en el 5, dedo 3 en el 7 y meñique en el 8."
+  ],
+  "problemas": [
+   "es-005",
+   "es-001",
+   "es-002"
+  ],
+  "orden": 1
+ },
+ {
+  "id": "escalas-2",
+  "tema": "escalas",
+  "titulo": "Blues, escala mayor y velocidad",
+  "texto": [
+   "La escala de blues es la pentatónica más una nota «de paso», la blue note, que da el sabor tenso del blues.",
+   "La escala mayor (Do Re Mi Fa Sol La Si Do) es la base de la armonía: de ella salen los acordes de casi todas las canciones.",
+   "El último problema pide velocidad: púa alterna y metrónomo."
+  ],
+  "problemas": [
+   "es-006",
+   "es-004",
+   "es-007",
+   "es-003"
+  ],
+  "orden": 2
+ },
+ {
+  "id": "tecnica-1",
+  "tema": "tecnica",
+  "titulo": "Ligados: martillos y tirones",
+  "texto": [
+   "Un ligado hace sonar una nota sin púa: el martillo (h) golpea la cuerda con un dedo y el tirón (p) la «pellizca» al soltar.",
+   "Dan fluidez a los solos y te dejan tocar más rápido con menos esfuerzo.",
+   "Lo importante: que la nota ligada suene casi igual de fuerte que la tocada con púa."
+  ],
+  "problemas": [
+   "li-001",
+   "li-002",
+   "li-003",
+   "li-004"
+  ],
+  "orden": 1
+ },
+ {
+  "id": "tecnica-2",
+  "tema": "tecnica",
+  "titulo": "Bends afinados",
+  "texto": [
+   "Un bend es estirar la cuerda para subir la nota: medio tono (un traste) o un tono (dos trastes).",
+   "El error típico es quedarse corto. Aquí el problema te dice exactamente cuántos cents te faltan o te pasas.",
+   "Usa varios dedos a la vez y gira la muñeca como si giraras una llave."
+  ],
+  "problemas": [
+   "be-001",
+   "be-006",
+   "be-002",
+   "be-003"
+  ],
+  "orden": 2
+ },
+ {
+  "id": "ritmo-1",
+  "tema": "ritmo",
+  "titulo": "El pulso",
+  "texto": [
+   "El ritmo es lo que hace que algo suene a música. Primero hay que tocar justo en el clic.",
+   "Antes del primer problema, la página te pedirá calibrar: tocar con el clic para medir el retraso de tu ordenador y que no cuente como fallo tuyo.",
+   "Cuenta en voz alta «1 y 2 y 3 y 4 y». Cada casilla del patrón es una de esas sílabas."
+  ],
+  "problemas": [
+   "ri-001",
+   "ri-002",
+   "ri-004"
+  ],
+  "orden": 1
+ },
+ {
+  "id": "ritmo-2",
+  "tema": "ritmo",
+  "titulo": "Corcheas y síncopas",
+  "texto": [
+   "Las corcheas son dos golpes por clic: «1 y 2 y». El galope mezcla negra y corcheas, típico del rock duro.",
+   "La síncopa es tocar en el «y» y no en el número: suena a que empuja hacia delante.",
+   "El brazo derecho no para nunca: en los huecos se mueve igual pero sin tocar."
+  ],
+  "problemas": [
+   "ri-003",
+   "ri-005",
+   "ri-006",
+   "ri-007",
+   "ri-008"
+  ],
+  "orden": 2
+ },
+ {
+  "id": "frases-1",
+  "tema": "frases",
+  "titulo": "Riffs graves",
+  "texto": [
+   "Un riff es una frase corta que se repite y sostiene la canción. Casi todos se tocan en las cuerdas graves.",
+   "Cada riff sugiere un sonido del Ampli: pruébalo para que suene como debe.",
+   "Aquí no cuenta la velocidad, solo que todas las notas sean las correctas."
+  ],
+  "problemas": [
+   "fr-001",
+   "fr-002",
+   "fr-003",
+   "fr-005"
+  ],
+  "orden": 1
+ },
+ {
+  "id": "frases-2",
+  "tema": "frases",
+  "titulo": "Melodías y frases de solo",
+  "texto": [
+   "Ahora frases más melódicas, en las cuerdas agudas y cruzando cuerdas.",
+   "Cuando cambies de cuerda, apaga la anterior con la mano para que no se mezclen las notas.",
+   "La última cruza cuerdas a saltos: despacio y limpio antes que rápido."
+  ],
+  "problemas": [
+   "fr-004",
+   "fr-006",
+   "fr-007",
+   "fr-008"
+  ],
+  "orden": 2
+ },
+ {
+  "id": "oido-1",
+  "tema": "oido",
+  "titulo": "Repite lo que oyes",
+  "texto": [
+   "Sacar cosas de oído es la habilidad que más rápido te hace mejorar.",
+   "Pulsa «Escuchar», tararea la nota y búscala en la guitarra. Primero una nota sola (vale en cualquier octava) y luego dos seguidas.",
+   "Truco: toca una cuerda al aire y decide si la nota que buscas está más arriba o más abajo."
+  ],
+  "problemas": [
+   {
+    "generador": "oido",
+    "notas": 1
+   },
+   {
+    "generador": "oido",
+    "notas": 1
+   },
+   {
+    "generador": "oido",
+    "notas": 1
+   },
+   {
+    "generador": "oido",
+    "notas": 2
+   },
+   {
+    "generador": "oido",
+    "notas": 2
+   }
+  ],
+  "orden": 1
+ },
+ {
+  "id": "oido-2",
+  "tema": "oido",
+  "titulo": "¿Mayor o menor?",
+  "texto": [
+   "Los acordes mayores suenan alegres y abiertos; los menores, tristes u oscuros.",
+   "Escucha el acorde, decide si es mayor o menor y luego busca cuál es probando los acordes abiertos que conoces.",
+   "Son acordes de las clases de Acordes 1 y 2."
+  ],
+  "problemas": [
+   "ao-004",
+   "ao-002",
+   "ao-001",
+   "ao-003"
+  ],
+  "orden": 2
+ }
+]
