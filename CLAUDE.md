@@ -33,7 +33,7 @@ Proyecto aparte: **no se cruza con otros proyectos** (ni Clawdy, ni el mar evolu
 3. **Grabador v1**: multipista, metrónomo y cuenta atrás, grabar **en seco** y re-ampear después, exportar WAV/MP3, compensar la latencia de grabación.
 4. **Jam infinita v1**: base de batería + bajo que nunca se repite (bloques encadenados con probabilidades, secciones), mástil con las notas buenas y la que tocas, resumen por chorus. "Congelar la jam" para grabar encima.
 5. **Modo reto** (Mástil a ciegas): "¡Toca un Fa!" sobre la base y a ritmo.
-   - **Retos diarios para aprender** (idea del usuario, 4/12): un reto nuevo cada día con **metrónomo** (p. ej. escalas a X bpm que van subiendo, cambios de acordes, rasgueos, notas del mástil), racha de días y progreso. Decidir más adelante si va dentro del ampli (metrónomo sin latencia, escucha la guitarra) o en la web.
+   - **Práctica diaria (hecha, 5/12)**: una tarea programada cada día a las 7:40 (Madrid) escribe `practica/dias/AAAA-MM-DD.json` siguiendo `practica/GUIA.md` (nivel básico, 30 min, rotación de 6 temas, progresión, riffs siempre originales), lo valida con `practica/validar.py`, lo añade a `practica/indice.json` y hace push. `practica.html` lo dibuja: tabs en SVG desde ASCII, diagramas de acordes, patrón de rasgueo, metrónomo y temporizador por ejercicio, «Hecho», racha y días anteriores (lo hecho, en localStorage). Más adelante: que el ampli abra la práctica y escuche (metrónomo sin latencia que te dice si corres o te retrasas).
 6. Banda que reacciona, tomas, "guárdame eso", cuaderno de riffs, tablatura automática, doblar guitarras.
 
 ## Estructura
@@ -41,4 +41,5 @@ Proyecto aparte: **no se cruza con otros proyectos** (ni Clawdy, ni el mar evolu
 - `third_party/asiosdk/` — cabeceras del ASIO SDK (GPLv3).
 - `index.html` — banco de pruebas (de momento es la portada).
 - `src/nucleo/` — piezas compartidas: `entrada.js` (abrir la interfaz y elegir canal), `afinador.js` (detección de nota), `notas.js`.
+- `practica.html` + `practica/` — práctica diaria: `app.js`, `dibujo.js` (tabs y acordes), `metronomo.js`, `GUIA.md` (reglas para generarla), `validar.py`, `indice.json`, `dias/`.
 - `docs/` — guías para el usuario (configurar la Scarlett en Windows).

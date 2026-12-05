@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica de hoy · Estudio de guitarra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23f0a636%22 stroke=%22%231d1712%22 stroke-width=%223%22/%3E%3Cpath d=%22M16 6v16%22 stroke=%22%231d1712%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --fondo: #1d1712; --madera: #2a211a; --papel: #efe6d4; --tinta: #1d1712;
+    --ambar: #f0a636; --verde: #7fbf6a; --rojo: #e0533d; --gris: #8a7e6d;
+    --borde: 2px solid var(--tinta);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--papel);
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 3px, transparent 3px 11px),
+                radial-gradient(ellipse at top, #3a2c20, var(--fondo) 70%);
+    font: 16px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  .mono { font-family: ui-monospace, Consolas, monospace; }
+  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 26px; }
+  header small { font: 600 12px/1.2 ui-monospace, Consolas, monospace; letter-spacing: 3px; text-transform: uppercase; color: var(--ambar); }
+  h1 { margin: 6px 0 2px; font-size: 34px; }
+  .datos { color: #cbbfa8; font-size: 15px; }
+  .resumen { margin: 12px 0 0; max-width: 70ch; color: #e6dcc8; }
+  .barra-progreso { display: flex; gap: 14px; align-items: center; margin: 16px 0 6px; flex-wrap: wrap; }
+  .pastilla { font: 600 13px ui-monospace, Consolas, monospace; background: var(--madera); border: 1.5px solid #5a4a3a; border-radius: 20px; padding: 4px 12px; }
+  .pastilla b { color: var(--ambar); }
+  .aviso { background: #3a2c20; border: 1.5px dashed var(--ambar); border-radius: 6px; padding: 8px 12px; margin-top: 12px; font-size: 14px; }
+
+  main { display: grid; gap: 20px; padding-top: 14px; padding-bottom: 30px; }
+  .ejercicio {
+    background: var(--papel); color: var(--tinta); border: var(--borde); border-radius: 6px;
+    box-shadow: 5px 5px 0 #000a; padding: 18px 20px; position: relative;
+  }
+  .ejercicio.hecho { opacity: .72; }
+  .cabeza { display: flex; gap: 12px; align-items: flex-start; }
+  .num { flex: none; width: 34px; height: 34px; border: var(--borde); border-radius: 50%; display: grid; place-items: center; font: 700 15px ui-monospace, Consolas, monospace; background: #fffaf0; }
+  .ejercicio.hecho .num { background: var(--verde); }
+  .cabeza h2 { margin: 0; font-size: 21px; line-height: 1.25; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .etq { font: 600 12px ui-monospace, Consolas, monospace; border: 1.5px solid var(--tinta); border-radius: 3px; padding: 1px 7px; background: #fffaf0; }
+  .etq.tipo { background: var(--ambar); }
+  .objetivo { margin: 12px 0 6px; font-weight: 600; }
+  ol { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .consejo { background: #fff1c9; border-left: 4px solid var(--ambar); padding: 6px 10px; font-size: 15px; margin: 10px 0; }
+  .patron { font-size: 30px; letter-spacing: 8px; margin: 6px 0 10px; font-family: ui-monospace, Consolas, monospace; }
+  .patron .hueco { color: #b5a891; }
+  .tabs { overflow-x: auto; margin: 10px 0; }
+  .tab-titulo { font: 600 13px ui-monospace, Consolas, monospace; margin: 10px 0 2px; color: #5a4e40; }
+  svg.tab { display: block; background: #fffaf0; border: 1.5px solid var(--tinta); border-radius: 4px; }
+  .tab-linea { stroke: #8a7e6d; stroke-width: 1; }
+  .tab-barra { stroke: var(--tinta); stroke-width: 1.5; }
+  .tab-cuerda { font: 600 11px ui-monospace, Consolas, monospace; fill: #5a4e40; }
+  .tab-fondo { fill: #fffaf0; }
+  .tab-nota { font: 700 13px ui-monospace, Consolas, monospace; fill: var(--tinta); }
+  .tab-simbolo { font: italic 12px ui-monospace, Consolas, monospace; fill: #a0522d; }
+  .acordes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  svg.acorde { background: #fffaf0; border: 1.5px solid var(--tinta); border-radius: 4px; }
+  .acorde-nombre { font: 700 13px ui-monospace, Consolas, monospace; fill: var(--tinta); }
+  .acorde-linea { stroke: var(--tinta); stroke-width: 1.2; }
+  .acorde-cejuela { fill: var(--tinta); }
+  .acorde-traste { font: 600 11px ui-monospace, Consolas, monospace; fill: var(--tinta); }
+  .acorde-dedo { fill: var(--tinta); }
+  .acorde-aire { fill: none; stroke: var(--tinta); stroke-width: 1.5; }
+  .acorde-marca { font: 700 13px ui-monospace, Consolas, monospace; fill: var(--tinta); }
+
+  .controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed #b5a891; }
+  button {
+    font: inherit; font-size: 15px; color: var(--tinta); background: #fffaf0; border: var(--borde);
+    border-radius: 4px; padding: 6px 12px; cursor: pointer; box-shadow: 2px 2px 0 var(--tinta);
+  }
+  button:active { transform: translate(2px, 2px); box-shadow: none; }
+  button.on { background: var(--ambar); font-weight: 700; }
+  .bpm { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, Consolas, monospace; }
+  .bpm input { width: 110px; accent-color: var(--tinta); }
+  .bpm output { font-weight: 700; min-width: 3.5em; display: inline-block; }
+  .luces { display: inline-flex; gap: 5px; }
+  .luces span { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--tinta); background: #fffaf0; }
+  .luces span.on { background: var(--ambar); }
+  .luces span.on.uno { background: var(--rojo); }
+  .reloj { font: 700 15px ui-monospace, Consolas, monospace; min-width: 3.2em; }
+  label.hecho { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+  label.hecho input { width: 20px; height: 20px; accent-color: var(--verde); }
+
+  footer { padding-bottom: 40px; color: #b5a891; font-size: 14px; }
+  footer h3 { color: var(--papel); font-size: 16px; margin: 0 0 6px; }
+  footer a { color: var(--ambar); }
+  .dias { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .dias a { text-decoration: none; border: 1.5px solid #5a4a3a; border-radius: 4px; padding: 3px 9px; background: var(--madera); font-size: 13px; }
+  .dias a.actual { border-color: var(--ambar); }
+  .dias a.completo::after { content: " ✔"; color: var(--verde); }
+  @media (max-width: 600px) { h1 { font-size: 27px; } label.hecho { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <small>Estudio de guitarra · práctica diaria</small>
+  <h1 id="titulo">Práctica de hoy</h1>
+  <div class="datos" id="datos">Cargando…</div>
+  <p class="resumen" id="resumen"></p>
+  <div id="avisos"></div>
+  <div class="barra-progreso">
+    <span class="pastilla">Hoy: <b id="hechos">0/0</b> ejercicios</span>
+    <span class="pastilla">Racha: <b id="racha">0</b> días</span>
+  </div>
+</header>
+<main id="ejercicios"></main>
+<footer>
+  <h3>Días anteriores</h3>
+  <div class="dias" id="dias"></div>
+  <p>Lo que marcas como hecho se guarda en este navegador. Cada mañana a las 7:40 aparece una práctica nueva.
+     · <a href="index.html">Banco de pruebas</a>
+     · <a href="https://github.com/Alex-og-master/guitar_hero_mine/releases/download/ampli/Ampli.exe">Descargar el Ampli</a></p>
+</footer>
+<script type="module" src="practica/app.js"></script>
+</body>
+</html>
