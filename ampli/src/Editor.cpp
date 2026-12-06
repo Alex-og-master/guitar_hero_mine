@@ -119,6 +119,10 @@ Editor::Editor (Procesador& p) : AudioProcessorEditor (&p), proc (p), panelAfina
         addAndMakeVisible (botonAjustes);
     }
 
+    botonAprender.setClickingTogglesState (true);
+    botonAprender.onClick = [this] { mostrarAprender (botonAprender.getToggleState()); };
+    addAndMakeVisible (botonAprender);
+
     botonAfinador.setClickingTogglesState (true);
     botonAfinador.onClick = [this] { mostrarAfinador (botonAfinador.getToggleState()); };
     addAndMakeVisible (botonAfinador);
@@ -284,8 +288,27 @@ void Editor::confirmar (const juce::String& titulo, const juce::String& texto, c
     }), true);
 }
 
+void Editor::mostrarAprender (bool si)
+{
+    botonAprender.setToggleState (si, juce::dontSendNotification);
+    if (si && panelAprender == nullptr)
+    {
+        panelAprender = std::make_unique<aprender::PanelAprender> (proc);
+        panelAprender->alCerrar = [this] { mostrarAprender (false); };
+        addChildComponent (*panelAprender);
+        resized();
+    }
+    if (panelAprender)
+    {
+        if (si) mostrarAfinador (false);
+        panelAprender->setVisible (si);
+        if (si) panelAprender->toFront (false);
+    }
+}
+
 void Editor::mostrarAfinador (bool si)
 {
+    if (si && panelAprender && panelAprender->isVisible()) mostrarAprender (false);
     botonAfinador.setToggleState (si, juce::dontSendNotification);
     panelAfinador.setVisible (si);
     if (si) panelAfinador.toFront (false);
@@ -339,18 +362,21 @@ void Editor::paint (juce::Graphics& g)
 void Editor::resized()
 {
     auto r = getLocalBounds();
+    if (panelAprender) panelAprender->setBounds (r.withTrimmedTop (88));
     auto cabecera = r.removeFromTop (88).reduced (24, 12);
-    auto derecha = cabecera.removeFromRight (560);
+    auto derecha = cabecera.removeFromRight (640);
     {
         auto botones = derecha.removeFromBottom (32);
         if (esPrograma())
         {
-            botonAjustes.setBounds (botones.removeFromRight (160));
+            botonAjustes.setBounds (botones.removeFromRight (150));
             botones.removeFromRight (10);
-            botonScarlett.setBounds (botones.removeFromRight (210));
+            botonScarlett.setBounds (botones.removeFromRight (200));
             botones.removeFromRight (10);
         }
-        botonAfinador.setBounds (botones.removeFromRight (110));
+        botonAfinador.setBounds (botones.removeFromRight (100));
+        botones.removeFromRight (10);
+        botonAprender.setBounds (botones.removeFromRight (100));
     }
     latencia.setBounds (derecha.removeFromTop (20));
     estado.setBounds (derecha.removeFromTop (18));
@@ -478,6 +504,7 @@ juce::String Editor::textoLatencia() const
     const int bloque = disp->getCurrentBufferSizeSamples();
     const int muestras = disp->getInputLatencyInSamples() + disp->getOutputLatencyInSamples() + proc.getLatencySamples();
     const double ms = fs > 0 ? 1000.0 * muestras / fs : 0.0;
+    if (fs > 0) proc.latenciaDispositivo.store ((disp->getInputLatencyInSamples() + disp->getOutputLatencyInSamples()) / fs);
     const auto tipo = h->deviceManager.getCurrentAudioDeviceType();
     return "Latencia ~ " + juce::String (ms, 1) + u8 (" ms   ·   ") + tipo + u8 ("  ·  bloque ") + juce::String (bloque)
          + u8 ("  ·  ") + juce::String (fs / 1000.0, 1) + " kHz";

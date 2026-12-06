@@ -27,7 +27,14 @@ juce_add_plugin(Ampli
 target_sources(Ampli PRIVATE
     src/Procesador.cpp
     src/Editor.cpp
-    src/PanelAfinador.cpp)
+    src/PanelAfinador.cpp
+    src/aprender/PanelAprender.cpp
+    src/aprender/Dibujo.cpp)
+
+# Problemas y clases: los mismos JSON que usa la web (aprender/), metidos dentro del programa.
+file(GLOB AMPLI_JSON_PROBLEMAS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../aprender/problemas/*.json)
+juce_add_binary_data(AmpliDatos SOURCES ${AMPLI_JSON_PROBLEMAS} ${CMAKE_CURRENT_SOURCE_DIR}/../aprender/clases.json)
+target_link_libraries(Ampli PRIVATE AmpliDatos)
 
 target_include_directories(Ampli PRIVATE src)
 

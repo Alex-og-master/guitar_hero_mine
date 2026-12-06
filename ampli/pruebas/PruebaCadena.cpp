@@ -5,6 +5,9 @@
 #include "Cadena.h"
 #include "Afinador.h"
 #include "Sonidos.h"
+#include "aprender/Comprobar.h"
+#include "aprender/Motor.h"
+#include "Sintetico.h"
 #include <chrono>
 #include <cstdio>
 
@@ -54,6 +57,132 @@ static void guardar (const juce::File& carpeta, const juce::String& nombre, cons
         const float* canales[] = { v.data() };
         escritor->writeFromFloatArrays (canales, 1, (int) v.size());
     }
+}
+
+// ---- Aprender: guitarra sintética → análisis → corrección (mismos casos que aprender/pruebas/prueba.mjs) ----
+static aprender::Resultado corregir (const aprender::Problema& p, const std::vector<float>& audio, double latencia = 0,
+                                     const std::vector<double>& esperados = {}, std::vector<int>* oidas = nullptr)
+{
+    using namespace aprender;
+    Comprobador c (p, latencia);
+    Analizador an (sintetico::FS);
+    double pendienteAcorde = -1;
+    an.segmentador.alNota = [&] (const NotaOida& n) { if (oidas) oidas->push_back (n.midi); if (p.tipo != Tipo::acorde && p.tipo != Tipo::ritmo) c.nota (n); };
+    an.segmentador.alGolpe = [&] (const Golpe& g) { c.golpe (g); if (p.tipo == Tipo::acorde && ! c.resultado().decidido) pendienteAcorde = g.t + 0.18; };
+    an.alCuadro = [&] (const Cuadro& q) { c.cuadro (q); };
+    std::vector<float> trozo (8192);
+    for (size_t i = 0; i < audio.size(); i += 128)
+    {
+        an.empujar (audio.data() + i, (int) std::min<size_t> (128, audio.size() - i), i / sintetico::FS);
+        if (pendienteAcorde >= 0 && i / sintetico::FS >= pendienteAcorde)
+        {
+            an.ultimas (trozo.data(), 8192);
+            c.acorde (reconocerAcorde (trozo.data(), 8192, sintetico::FS));
+            pendienteAcorde = -1;
+        }
+    }
+    if (p.tipo == Tipo::ritmo) c.cerrarRitmo (esperados);
+    return c.resultado();
+}
+
+static bool pruebaAprender()
+{
+    using namespace aprender;
+    using namespace sintetico;
+    int fallos = 0;
+    auto ok = [&] (bool cond, const juce::String& texto) { std::printf ("  %s %s\n", cond ? "bien" : "MAL ", texto.toRawUTF8()); if (! cond) ++fallos; };
+    std::printf ("Aprender:\n");
+    {   // Frase con notas repetidas
+        const int midis[] { 57, 60, 62, 62, 64, 67, 64, 45 };
+        auto a = vacio (8 * 0.4 + 0.5);
+        for (int k = 0; k < 8; ++k) nota (a, 0.2 + k * 0.4, 0.38, midis[k], 0.25, (uint32_t) k + 1);
+        ruido (a);
+        Problema p; p.tipo = Tipo::secuencia; p.midis.assign (std::begin (midis), std::end (midis));
+        std::vector<int> oidas;
+        auto r = corregir (p, a, 0, {}, &oidas);
+        ok (r.decidido && r.bien, "frase de 8 notas con repetidas (" + juce::String ((int) oidas.size()) + " notas oídas)");
+    }
+    {   // Ligados
+        auto a = vacio (1.6);
+        nota (a, 0.2, 1.2, [] (double t) { return t < 0.4 ? 57.0 : t < 0.8 ? 59.0 : 60.0; }, 0.25, true, 3);
+        Problema p; p.tipo = Tipo::secuencia; p.midis = { 57, 59, 60 };
+        ok (corregir (p, a).bien, "ligados La-Si-Do");
+    }
+    {   // Nota en el mástil
+        auto a = vacio (1); nota (a, 0.2, 0.6, 43);
+        Problema p; p.tipo = Tipo::nota; p.cuerda = 6; p.claseNota = indiceNombre ("Sol"); p.preparar();
+        ok (corregir (p, a).bien, "Sol en la 6.ª");
+        Problema q = p; q.cuerda = 4; q.traste = -1; q.preparar();
+        ok (! corregir (q, a).bien, "Sol en la 4.ª tocando el de la 6.ª da fallo");
+    }
+    {   // Bends
+        auto bend = [] (double llega) { auto a = vacio (1.8); nota (a, 0.2, 1.4, [llega] (double t) { return 62 + llega * std::min (1.0, std::max (0.0, (t - 0.25) / 0.3)); }, 0.25, true, 4); return a; };
+        Problema p; p.tipo = Tipo::bend; p.cuerda = 3; p.traste = 7; p.semitonos = 2; p.preparar();
+        ok (corregir (p, bend (2)).bien, "bend de un tono afinado");
+        auto r = corregir (p, bend (1.4)); ok (r.decidido && ! r.bien, "bend corto: " + r.mensaje);
+        r = corregir (p, bend (3)); ok (r.decidido && ! r.bien, "bend pasado: " + r.mensaje);
+    }
+    {   // Acordes
+        struct A { const char* raiz; bool menor; std::vector<int> midis; };
+        const std::vector<A> acordes {
+            { "Do", false, { 48, 52, 55, 60, 64 } }, { "Sol", false, { 43, 47, 50, 55, 59, 67 } }, { "La", true, { 45, 52, 57, 60, 64 } },
+            { "Mi", false, { 40, 47, 52, 56, 59, 64 } }, { "Re", false, { 50, 57, 62, 66 } }, { "Mi", true, { 40, 47, 52, 55, 59, 64 } },
+            { "Fa", false, { 41, 48, 53, 57, 60, 65 } } };
+        for (auto& ac : acordes)
+        {
+            auto a = vacio (1.2);
+            for (size_t k = 0; k < ac.midis.size(); ++k) nota (a, 0.1 + k * 0.012, 1.0, ac.midis[k], 0.12, (uint32_t) k + 11);
+            ruido (a);
+            Problema p; p.tipo = Tipo::acorde; p.raiz = indiceNombre (ac.raiz); p.menor = ac.menor;
+            auto r = corregir (p, a);
+            ok (r.bien, juce::String::fromUTF8 (ac.raiz) + (ac.menor ? " menor" : "") + ": " + r.mensaje);
+        }
+    }
+    {   // Ritmo
+        const double beat = 60.0 / 80, lat = 0.04;
+        std::vector<double> esp; for (int k = 0; k < 8; ++k) esp.push_back (0.5 + k * beat);
+        auto tocar = [&] (double desvio) { auto a = vacio (6); for (size_t k = 0; k < esp.size(); ++k) nota (a, esp[k] + lat + desvio, 0.25, 52, 0.25, (uint32_t) k); return a; };
+        Problema p; p.tipo = Tipo::ritmo;
+        ok (corregir (p, tocar (0), lat, esp).bien, "ritmo a tiempo");
+        auto r = corregir (p, tocar (-0.09), lat, esp); ok (r.decidido && ! r.bien, "ritmo adelantado: " + r.mensaje);
+    }
+    {   // Tab
+        juce::StringArray tab { "e|-----0-|", "B|---1---|", "G|-------|", "D|-2-----|", "A|-------|", "E|-------|" };
+        auto ns = notasDeTab (tab);
+        ok (ns.size() == 3 && ns[0].midi == 52 && ns[1].midi == 60 && ns[2].midi == 64, "tab → Mi3 Do4 Mi4");
+    }
+    {   // Integración: anillo como el del procesador + hilo de escucha + clics del sinte en su muestra exacta
+        constexpr int tam = 16384;
+        std::vector<float> anillo (tam, 0.0f);
+        std::atomic<int64_t> total { 0 };
+        HiloEscucha hilo ([&] { return total.load(); }, [&] (int64_t desde, float* d, int n) { for (int i = 0; i < n; ++i) d[i] = anillo[(size_t) ((desde + i) & (tam - 1))]; });
+        hilo.empezar (FS);
+        const int midis[] { 45, 47, 48, 50, 52 };
+        auto a = vacio (2.8);
+        for (int k = 0; k < 5; ++k) nota (a, 0.3 + k * 0.45, 0.43, midis[k], 0.25, (uint32_t) k + 1);
+        for (size_t i = 0; i < a.size(); i += 256)                // como bloques de audio de 256 muestras
+        {
+            const int n = (int) std::min<size_t> (256, a.size() - i);
+            for (int k = 0; k < n; ++k) anillo[(size_t) ((total.load() + k) & (tam - 1))] = a[i + (size_t) k];
+            total += n;
+            if ((i / 256) % 8 == 0) juce::Thread::sleep (2);
+        }
+        juce::Thread::sleep (100);
+        hilo.stopThread (500);
+        std::vector<int> oidas;
+        for (auto& e : hilo.recoger()) if (e.tipo == Evento::nota) oidas.push_back (e.n.midi);
+        juce::String txt; for (int m : oidas) txt << nombreCompleto (m) << " ";
+        ok (oidas == std::vector<int> (std::begin (midis), std::end (midis)), "hilo de escucha sobre el anillo: " + txt);
+
+        Sinte sinte; sinte.preparar (FS);
+        sinte.programar (1000, -1600, 0.5f);
+        juce::AudioBuffer<float> buf (2, 2048); buf.clear();
+        sinte.render (buf, 0);
+        int primera = -1; for (int i = 0; i < 2048; ++i) if (std::abs (buf.getSample (0, i)) > 1e-4f) { primera = i; break; }
+        ok (primera >= 1000 && primera <= 1001, "el clic del metrónomo suena en su muestra exacta (" + juce::String (primera) + ")");
+    }
+    std::printf ("Aprender: %s\n", fallos ? "FALLOS" : "todo bien");
+    return fallos == 0;
 }
 
 int main (int argc, char** argv)
@@ -170,6 +299,7 @@ int main (int argc, char** argv)
         ok &= bien;
     }
 
+    ok &= pruebaAprender();
     std::printf (ok ? "OK\n" : "FALLO\n");
     return ok ? 0 : 1;
 }

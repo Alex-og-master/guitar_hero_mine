@@ -8,6 +8,8 @@ on:
     paths:
       - "ampli/**"
       - "third_party/asiosdk/**"
+      - "aprender/problemas/**"
+      - "aprender/clases.json"
       - ".github/workflows/ampli.yml"
   workflow_dispatch:
 

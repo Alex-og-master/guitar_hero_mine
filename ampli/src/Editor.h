@@ -4,6 +4,7 @@
 #include "Aspecto.h"
 #include "PanelAfinador.h"
 #include "Sonidos.h"
+#include "aprender/PanelAprender.h"
 
 class Medidor : public juce::Component
 {
@@ -52,6 +53,9 @@ private:
     juce::TextButton botonScarlett { "Usar la Scarlett (ASIO)" };
     juce::TextButton botonAjustes  { "Ajustes de audio" };
     juce::TextButton botonAfinador { "Afinador" };
+    juce::TextButton botonAprender { "Aprender" };
+    std::unique_ptr<aprender::PanelAprender> panelAprender;
+    void mostrarAprender (bool);
     PanelAfinador panelAfinador;
     void mostrarAfinador (bool);
 

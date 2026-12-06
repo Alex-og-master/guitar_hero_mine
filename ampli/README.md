@@ -20,6 +20,7 @@ GitHub lo compila solo cada vez que se sube un cambio en `ampli/`. Windows puede
 - **Canal**: Limpio, Crunch o Distorsión, con **Ganancia**. La distorsión se calcula a 4 veces la frecuencia para que no suene "digital".
 - **Tono**: Graves, Medios y Agudos.
 - **Afinador** (botón arriba): eliges la afinación (Estándar, Drop D, medio tono abajo, un tono abajo, Drop C, Open G, Open D, DADGAD) y la referencia del La. Te dice qué cuerda estás tocando, si tienes que apretar o aflojar, y por defecto silencia el ampli mientras afinas.
+- **Aprender** (botón arriba): problemas cortos que se corrigen escuchando la guitarra (notas del mástil, frases y escalas, ligados, bends, acordes, ritmo y oído), con puntuación por tema, racha, contrarreloj y 16 clases. Aquí no hay retraso: el metrónomo y las notas de oído suenan desde el propio ampli. Tu progreso se guarda en `%APPDATA%\Ampli\progreso.json`.
 - **Salida**: **Pantalla** (simula el altavoz; sin ella la distorsión suena a abeja), **Volumen** y medidor. Hay un limitador de seguridad para que nunca pegue un pico fuerte en los cascos.
 
 ## Compilar en el PC (opcional)

@@ -92,6 +92,7 @@ void Procesador::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     mono.setSize (1, samplesPerBlock, false, true, true);
     cadena.preparar (sampleRate, samplesPerBlock);
+    sinte.preparar (sampleRate);
     cadena.aplicarAjustes (leerAjustes(), true);
     setLatencySamples (cadena.latenciaMuestras());
 }
@@ -127,6 +128,8 @@ void Procesador::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffe
         }
         posAnillo.store (pos, std::memory_order_release);
     }
+    const int64_t inicioBloque = totalEntrada.load (std::memory_order_relaxed);
+    totalEntrada.store (inicioBloque + n, std::memory_order_release);
 
     cadena.aplicarAjustes (leerAjustes());
     cadena.procesar (x, n);
@@ -134,6 +137,7 @@ void Procesador::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffe
 
     for (int c = 0; c < buffer.getNumChannels(); ++c)
         buffer.copyFrom (c, 0, x, n);
+    sinte.render (buffer, inicioBloque);             // metrónomo y notas de los problemas de oído
 
     const auto rango = juce::FloatVectorOperations::findMinAndMax (x, n);
     const float picoOut = juce::jmax (rango.getEnd(), -rango.getStart());
@@ -150,6 +154,13 @@ void Procesador::copiarUltimas (float* destino, int n) const
         destino[i] = anillo[(size_t) pos];
         pos = (pos + 1) & (tamAnillo - 1);
     }
+}
+
+void Procesador::leerDesde (int64_t desde, float* destino, int n) const
+{
+    // El anillo guarda las últimas tamAnillo muestras; la muestra absoluta k está en k % tamAnillo.
+    for (int i = 0; i < n; ++i)
+        destino[i] = anillo[(size_t) ((desde + i) & (tamAnillo - 1))];
 }
 
 void Procesador::getStateInformation (juce::MemoryBlock& destino)
