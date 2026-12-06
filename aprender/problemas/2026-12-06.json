@@ -1,0 +1,137 @@
+[
+  {
+    "id": "d1206-01",
+    "tipo": "secuencia",
+    "tema": "escalas",
+    "dificultad": 1050,
+    "titulo": "Pentatónica de La menor, 2.ª posición",
+    "enunciado": "Sube la pentatónica de La menor en la 2.ª forma (trastes 7 a 10), de la 6.ª a la 1.ª cuerda, nota a nota.",
+    "tab": [
+      "e|----------------|----------8-10-|",
+      "B|----------------|-----8-10------|",
+      "G|----------------|-7-9-----------|",
+      "D|-----------7-10-|---------------|",
+      "A|------7-10------|---------------|",
+      "E|-8-10-----------|---------------|"
+    ],
+    "sonido": "Hard rock / Solos con sustain",
+    "pista": "Es la caja que va justo a la derecha de la 1.ª forma: dedo 1 en el traste 7, dedo 4 en el 10. En la 6.ª, 2.ª y 1.ª empiezas con el dedo 2 (traste 8).",
+    "explicacion": "Con esta forma enlazas la caja de siempre con la parte alta del mástil: las mismas notas (La, Do, Re, Mi, Sol), un poco más arriba."
+  },
+  {
+    "id": "d1206-02",
+    "tipo": "secuencia",
+    "tema": "frases",
+    "dificultad": 950,
+    "titulo": "Riff de blues con la nota triste",
+    "enunciado": "Riff grave en Mi que pasa por la «nota de blues» (Si♭, 5.ª cuerda traste 1) antes de llegar al Si. Nota a nota, sin prisa.",
+    "tab": [
+      "e|-----------------|",
+      "B|-----------------|",
+      "G|-----------------|",
+      "D|-----------------|",
+      "A|-----0-1-2-------|",
+      "E|-0-3-------0-3-0-|"
+    ],
+    "sonido": "Blues / Blues sucio",
+    "pista": "Dedo 1 en el traste 1, dedo 2 en el 2 y dedo 3 en el 3 de la 6.ª: la mano no se mueve en todo el riff.",
+    "explicacion": "Ese Si♭ entre el La y el Si es lo que da el sabor a blues: una nota de paso que «roza» y se resuelve."
+  },
+  {
+    "id": "d1206-03",
+    "tipo": "secuencia",
+    "tema": "frases",
+    "dificultad": 1150,
+    "titulo": "Frase cantada en Sol mayor",
+    "enunciado": "Frase de solo con la pentatónica de Sol mayor (trastes 2 a 5) por las tres cuerdas agudas. Termina en Sol, en la 4.ª cuerda.",
+    "tab": [
+      "e|-----3-5-3---|-----------|",
+      "B|-3-5-------5-|-3---------|",
+      "G|-------------|---4-2-4---|",
+      "D|-------------|---------5-|",
+      "A|-------------|-----------|",
+      "E|-------------|-----------|"
+    ],
+    "sonido": "Limpio / Cristalino",
+    "pista": "Dedo 1 para el traste 2, dedo 2 para el 3, dedo 3 para el 4 y meñique para el 5. Deja sonar la última nota.",
+    "explicacion": "Subir, rozar la nota de arriba y volver a casa (Sol) es la forma más sencilla de que una frase «cante»."
+  },
+  {
+    "id": "d1206-04",
+    "tipo": "secuencia",
+    "tema": "tecnica",
+    "dificultad": 1250,
+    "titulo": "Cascada de tirones en Mi menor",
+    "enunciado": "Baja por la pentatónica de Mi menor con cuerdas al aire: en cada cuerda toca la nota pisada con púa y haz un tirón (p) a la cuerda al aire.",
+    "tab": [
+      "e|-3p0---------|-------------|",
+      "B|-----3p0-----|-------------|",
+      "G|---------2p0-|-------------|",
+      "D|-------------|-2p0---------|",
+      "A|-------------|-----2p0-----|",
+      "E|-------------|---------3p0-|"
+    ],
+    "sonido": "Rock / Rock clásico",
+    "pista": "Al soltar el dedo, engancha un poco la cuerda hacia abajo (hacia el suelo): así la cuerda al aire suena casi tan fuerte como la pisada.",
+    "explicacion": "Los tirones encadenados son la base de los arranques rápidos de solo: una púa, dos notas."
+  },
+  {
+    "id": "d1206-05",
+    "tipo": "acorde",
+    "tema": "acordes",
+    "dificultad": 1100,
+    "titulo": "Toca La menor con cejilla en el 5",
+    "enunciado": "La menor, pero con cejilla en el traste 5 (forma de Mi menor desplazada). Rasguea las 6 cuerdas.",
+    "objetivo": {
+      "raiz": "La",
+      "calidad": "menor",
+      "trastes": "577555",
+      "cejilla": 5
+    },
+    "mostrar": "diagrama",
+    "pista": "El dedo 1 hace la cejilla en el 5 y los dedos 3 y 4 pisan el traste 7 de la 5.ª y la 4.ª. Pulgar detrás del mástil, a la altura del dedo 2.",
+    "explicacion": "Es la misma forma que Mi menor: si la mueves por el mástil tienes todos los acordes menores (en el 3, Sol menor; en el 7, Si menor)."
+  },
+  {
+    "id": "d1206-06",
+    "tipo": "ritmo",
+    "tema": "ritmo",
+    "dificultad": 950,
+    "titulo": "Tres, tres y dos",
+    "enunciado": "Después de 4 clics de entrada, toca el patrón 2 veces (2 compases) a 80 bpm. Golpes en el 1, en la «y» del 2 y en el 4: cuenta las corcheas en grupos de 3 + 3 + 2.",
+    "patron": "x - - x - - x -",
+    "bpm": 80,
+    "compases": 2,
+    "pista": "Cuenta «UNO dos tres, UNO dos tres, UNO dos» y toca solo en cada «UNO».",
+    "explicacion": "Este reparto 3+3+2 se oye en el reggaetón, el rock y la música latina: suena a que «tropieza» con gracia."
+  },
+  {
+    "id": "d1206-07",
+    "tipo": "oido",
+    "tema": "oido",
+    "dificultad": 1300,
+    "titulo": "Tres notas que suben",
+    "enunciado": "Escucha tres notas que suben y tócalas en el mismo orden y a la misma altura.",
+    "notas": [
+      57,
+      60,
+      62
+    ],
+    "pista": "Las tres caben en la 3.ª cuerda, entre el traste 2 y el 7. La primera es la más grave.",
+    "explicacion": "La, Do y Re: tres notas de la pentatónica de La menor, la de casi todos los solos."
+  },
+  {
+    "id": "d1206-08",
+    "tipo": "oido",
+    "tema": "oido",
+    "dificultad": 900,
+    "titulo": "Dos notas: ¿cuáles son?",
+    "enunciado": "Escucha dos notas (la segunda más aguda) y tócalas en el mismo orden y a la misma altura.",
+    "notas": [
+      52,
+      55
+    ],
+    "pista": "Están en la 1.ª posición, en la 4.ª y la 3.ª cuerda. Una de ellas es una cuerda al aire.",
+    "explicacion": "Mi (4.ª cuerda, traste 2) y Sol (3.ª al aire): un salto de tres semitonos, el que suena «triste» en los acordes menores."
+  }
+]
