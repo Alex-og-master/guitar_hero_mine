@@ -103,6 +103,7 @@ struct Resultado
     bool decidido = false, bien = false;
     juce::String mensaje;
     int fallo = -1;                       // índice de la nota que falló (secuencias)
+    double ppm = 0;                       // tempo medido al completar una frase (notas por minuto / notas por tiempo)
     std::vector<std::optional<double>> erroresRitmo;
 };
 
@@ -142,10 +143,15 @@ public:
             }
             if (oidas.size() == p.midis.size())
             {
+                double ppm = 0;
+                if (oidas.size() > 1)
+                {
+                    const double dur = std::max (0.05, oidas.back().t - oidas.front().t);
+                    ppm = ((double) (oidas.size() - 1) / dur) * 60.0 / std::max (1, p.notasPorTiempo);
+                    res.ppm = ppm;
+                }
                 if (p.bpmMinimo > 0 && oidas.size() > 1)
                 {
-                    const double dur = oidas.back().t - oidas.front().t;
-                    const double ppm = ((double) (oidas.size() - 1) / dur) * 60.0 / std::max (1, p.notasPorTiempo);
                     if (ppm < p.bpmMinimo * 0.9)
                         return fin (false, "Todas las notas bien, pero a unos " + juce::String ((int) std::lround (ppm))
                                            + " bpm; el reto pide " + juce::String (p.bpmMinimo) + ".");

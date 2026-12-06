@@ -19,6 +19,10 @@ public:
         std::function<void()> alSiguiente;
         juce::String textoSiguiente { "Siguiente" };
         bool soloSiguienteSiBien = false;
+        std::function<void (const juce::String&)> ponerSonido;              // "Estilo / Sonido" del Ampli
+        std::function<int (const juce::String&)> leerRecord;
+        std::function<void (const juce::String&, int)> guardarRecord;
+        std::function<void (juce::Rectangle<int>, bool arriba)> alPedirVer; // zona (en coordenadas de la vista) que debe verse
     };
 
     VistaProblema (Procesador&, const Problema&, Opciones);
@@ -27,6 +31,7 @@ public:
     void evento (const Evento&);
     void tick();
     int altoNecesario (int ancho);
+    bool pulsarSiguiente();                                                // Intro = «Siguiente» si está a la vista
 
     void paint (juce::Graphics&) override;
     void resized() override;
@@ -38,6 +43,8 @@ private:
     void empezarRitmo();
     void maquetar (int ancho);
     double ahora() const;
+    void subirVelocidad();
+    void pedirVer (bool arriba);
 
     Procesador& proc;
     Problema p;
@@ -51,10 +58,12 @@ private:
     double nivel = 0, semisBend = -1, acordePendiente = -1;
     struct { bool activo = false; std::vector<double> esperados; double inicio = 0, fin = 0, corchea = 0; int casilla = -1; int compas = 0; } ritmo;
     bool metronomo = false;
+    juce::String tituloBase, recordTexto;
+    int objetivoRapido = 0, nivelVelocidad = 0;
 
     juce::TextButton escuchar { juce::String::fromUTF8 ("▶ Escuchar") }, oir { juce::String::fromUTF8 ("Oír cómo suena") },
                      botonMetro { juce::String::fromUTF8 ("Metrónomo") }, pista { "Pista" }, empezarRitmoBoton { juce::String::fromUTF8 ("▶ Empezar") },
-                     otraVez { "Otra vez" }, verSolucion { juce::String::fromUTF8 ("Ver solución") }, siguiente;
+                     otraVez { "Otra vez" }, verSolucion { juce::String::fromUTF8 ("Ver solución") }, siguiente, masRapido;
 
     juce::Rectangle<int> rCab, rTitulo, rEnunciado, rVisual, rBotones, rPista, rVivo, rResultado, rBotonesResultado;
     int anchoMaquetado = -1;
@@ -70,6 +79,7 @@ public:
     ~PanelAprender() override;
 
     std::function<void()> alCerrar;
+    std::function<void()> alPantallaCompleta;
 
     void paint (juce::Graphics&) override;
     void resized() override;
@@ -86,12 +96,19 @@ public:
 
 private:
     void timerCallback() override;
+    bool keyPressed (const juce::KeyPress&) override;
     void siguienteProblema();
+    void ponerSonido (const juce::String&);
+    void verEnVista (juce::Component* origen, juce::Rectangle<int> zona, bool arriba);
+    VistaProblema::Opciones opcionesComunes();
+    ampli::Ajustes ajustesPrevios;
+    bool sonidoCambiado = false;
     void ponerContenido (std::unique_ptr<juce::Component>);
     void empezarContrarreloj();
     void ajustarContenido();
 
     HiloEscucha hilo;
+    juce::TextButton botonPantalla { "Pantalla completa" };
     juce::TextButton botonProblemas { "Problemas" }, botonClases { "Clases" }, botonCerrar { "Cerrar" },
                      botonContrarreloj { juce::String::fromUTF8 ("Contrarreloj 3 min") };
     juce::ComboBox tema;
@@ -105,6 +122,7 @@ private:
     bool enClases = false;
 
     friend class VistaClases;
+    friend class VistaProblema;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (PanelAprender)
 };
 

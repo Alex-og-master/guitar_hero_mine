@@ -1,6 +1,7 @@
 #include "PanelAprender.h"
 #include "Dibujo.h"
 #include <BinaryData.h>
+#include "../Sonidos.h"
 
 namespace aprender
 {
@@ -69,7 +70,9 @@ VistaProblema::VistaProblema (Procesador& pr, const Problema& prob, Opciones o) 
             if (p.tipo == Tipo::bend) tocarNotas ({ p.midis[0], p.midis[0] + p.semitonos }, 0.42, false);
             else tocarNotas (p.midis, 0.42, false);
         });
-    if (p.tipo == Tipo::secuencia && p.bpm > 0)
+    tituloBase = p.titulo;
+    if (op.ponerSonido && p.sonido.isNotEmpty()) op.ponerSonido (p.sonido);
+    if (p.tipo == Tipo::secuencia)
     {
         botonMetro.setButtonText (juce::String::fromUTF8 ("Metrónomo ") + juce::String (p.bpm) + " bpm");
         mostrar (botonMetro, [this] {
@@ -81,6 +84,7 @@ VistaProblema::VistaProblema (Procesador& pr, const Problema& prob, Opciones o) 
             const double beat = 60.0 / p.bpm;
             for (int b = 0; b < 64; ++b) proc.sinte.programar (t0 + (int64_t) (b * beat * fs), b % 4 == 0 ? -1600 : -1100, b % 4 == 0 ? 0.45f : 0.3f);
         });
+        botonMetro.setVisible (p.bpm > 0);
     }
     if (p.tipo == Tipo::ritmo) mostrar (empezarRitmoBoton, [this] { empezarRitmo(); });
     if (p.pista.isNotEmpty()) mostrar (pista, [this] { verPista = true; pista.setVisible (false); anchoMaquetado = -1; if (auto* c = getParentComponent()) c->resized(); resized(); repaint(); });
@@ -88,7 +92,10 @@ VistaProblema::VistaProblema (Procesador& pr, const Problema& prob, Opciones o) 
     addChildComponent (otraVez);
     addChildComponent (verSolucion);
     addChildComponent (siguiente);
-    otraVez.onClick = [this] { solucion = false; empezar(); };
+    addChildComponent (masRapido);
+    masRapido.setColour (juce::TextButton::buttonColourId, colores::verde);
+    masRapido.onClick = [this] { subirVelocidad(); };
+    otraVez.onClick = [this] { solucion = false; empezar(); pedirVer (true); };
     verSolucion.onClick = [this] { solucion = true; repaint(); };
     siguiente.setButtonText (op.textoSiguiente);
     siguiente.setColour (juce::TextButton::buttonColourId, colores::ambar);
@@ -110,7 +117,8 @@ void VistaProblema::empezar()
     chips.clear();
     decidido = false; mostrado = {}; cambio = INT_MIN; semisBend = -1; acordePendiente = -1;
     ritmo.activo = false; ritmo.casilla = -1;
-    otraVez.setVisible (false); verSolucion.setVisible (false); siguiente.setVisible (false);
+    otraVez.setVisible (false); verSolucion.setVisible (false); siguiente.setVisible (false); masRapido.setVisible (false);
+    recordTexto = {};
     empezarRitmoBoton.setEnabled (true);
     anchoMaquetado = -1;
     if (auto* c = getParentComponent()) c->resized();
@@ -206,10 +214,70 @@ void VistaProblema::decidir (const Resultado& r)
     otraVez.setVisible (! r.bien);
     verSolucion.setVisible (! r.bien && p.tipo != Tipo::ritmo);
     siguiente.setVisible (op.alSiguiente && (r.bien || ! op.soloSiguienteSiBien));
+
+    // Récord de tempo y reto de «más rápido» (frases, escalas, riffs y ritmo)
+    const bool conTempo = (p.tipo == Tipo::secuencia && p.midis.size() > 1) || p.tipo == Tipo::ritmo;
+    if (r.bien && conTempo)
+    {
+        const int tempo = p.tipo == Tipo::ritmo ? p.bpm : (int) std::floor (r.ppm);
+        if (tempo > 0 && op.leerRecord && op.guardarRecord)
+        {
+            const int antes = op.leerRecord (p.id);
+            if (tempo > antes) op.guardarRecord (p.id, tempo);
+            recordTexto = juce::String::fromUTF8 ("Tempo: ") + juce::String (tempo) + juce::String::fromUTF8 (" bpm · tu récord: ") + juce::String (std::max (antes, tempo)) + " bpm"
+                        + (tempo > antes && antes > 0 ? juce::String::fromUTF8 ("  ¡nuevo récord!") : juce::String());
+        }
+        objetivoRapido = p.tipo == Tipo::ritmo ? p.bpm + 10
+                                               : std::max (60, std::max (p.bpmMinimo, ((int) std::floor (r.ppm) / 5) * 5) + 10);
+        masRapido.setButtonText (juce::String::fromUTF8 ("Más rápido: ") + juce::String (objetivoRapido) + " bpm");
+        masRapido.setVisible (true);
+    }
     anchoMaquetado = -1;
     if (auto* c = getParentComponent()) c->resized();
     resized();
     repaint();
+    pedirVer (false);
+}
+
+void VistaProblema::pedirVer (bool arriba)
+{
+    if (! op.alPedirVer) return;
+    juce::Component::SafePointer<VistaProblema> seguro (this);
+    juce::MessageManager::callAsync ([seguro, arriba]
+    {
+        if (seguro == nullptr) return;
+        seguro->maquetar (seguro->getWidth());
+        const auto zona = arriba ? seguro->getLocalBounds().withHeight (60)
+                                 : seguro->getLocalBounds().withTop (seguro->decidido ? seguro->rResultado.getY() - 70 : seguro->rVivo.getY());
+        seguro->op.alPedirVer (zona, arriba);
+    });
+}
+
+void VistaProblema::subirVelocidad()
+{
+    nivelVelocidad++;
+    if (p.tipo == Tipo::ritmo) p.bpm = objetivoRapido;
+    else { p.bpmMinimo = objetivoRapido; p.bpm = objetivoRapido; }
+    p.titulo = tituloBase + juce::String::fromUTF8 ("  ·  a ") + juce::String (objetivoRapido) + " bpm";
+    if (p.tipo == Tipo::secuencia)
+    {
+        p.enunciado = juce::String::fromUTF8 ("Ahora más rápido: ") + juce::String (objetivoRapido)
+                    + (p.notasPorTiempo == 2 ? juce::String::fromUTF8 (" bpm, dos notas por clic. ") : juce::String::fromUTF8 (" bpm, una nota por clic. "))
+                    + juce::String::fromUTF8 ("Pon el metrónomo y toca la frase entera sin parar.");
+        botonMetro.setButtonText (juce::String::fromUTF8 ("Metrónomo ") + juce::String (p.bpm) + " bpm");
+        botonMetro.setVisible (true);
+        if (metronomo) { metronomo = false; botonMetro.setToggleState (false, juce::dontSendNotification); proc.sinte.pararTodo(); }
+    }
+    primero = false;                 // las repeticiones no cuentan para los puntos
+    solucion = false;
+    empezar();
+    pedirVer (true);
+}
+
+bool VistaProblema::pulsarSiguiente()
+{
+    if (siguiente.isVisible()) { siguiente.triggerClick(); return true; }
+    return false;
 }
 
 // ---- Maquetación ----
@@ -242,6 +310,7 @@ void VistaProblema::maquetar (int ancho)
         auto alto = dibujo::altoTexto (mostrado.mensaje, letra (17, true), r.getWidth() - 90) + 16;
         if (mostrado.bien && p.explicacion.isNotEmpty()) alto += dibujo::altoTexto (p.explicacion, letra (15), r.getWidth() - 30) + 6;
         if (! mostrado.erroresRitmo.empty()) alto += 26;
+        if (recordTexto.isNotEmpty()) alto += 22;
         rResultado = r.removeFromTop (alto + 44);
         rBotonesResultado = rResultado.removeFromBottom (40).reduced (12, 4);
     }
@@ -265,7 +334,7 @@ void VistaProblema::resized()
             b->setBounds (fila.removeFromLeft (w)); fila.removeFromLeft (10);
         }
     auto fr = rBotonesResultado;
-    for (auto* b : { &otraVez, &verSolucion, &siguiente })
+    for (auto* b : { &otraVez, &verSolucion, &masRapido, &siguiente })
         if (b->isVisible())
         {
             const int w = juce::GlyphArrangement::getStringWidthInt (letra (15, true), b->getButtonText()) + 34;
@@ -417,6 +486,11 @@ void VistaProblema::paint (juce::Graphics& g)
                 g.setColour (colores::tinta); g.drawEllipse (pt, 1.5f);
                 x += 26;
             }
+        }
+        if (recordTexto.isNotEmpty())
+        {
+            g.setColour (colores::tinta); g.setFont (mono (14, true));
+            g.drawText (recordTexto, in.removeFromTop (22), juce::Justification::centredLeft);
         }
         if (mostrado.bien && p.explicacion.isNotEmpty())
             texto (g, p.explicacion, letra (15), in.removeFromTop (dibujo::altoTexto (p.explicacion, letra (15), in.getWidth()) + 4), colores::tinta);
@@ -590,7 +664,7 @@ private:
         }
         auto prob = panel.biblioteca.buscar (clase->problemas[indice]);
         if (! prob) { ++indice; siguienteProblema(); return; }
-        VistaProblema::Opciones op;
+        auto op = panel.opcionesComunes();
         op.soloSiguienteSiBien = true;
         op.textoSiguiente = indice + 1 < clase->problemas.size() ? juce::String ("Siguiente problema") : juce::String ("Terminar la clase");
         op.alResultado = [this, pr = *prob] (bool bien, bool primero) { if (! primero) return INT_MIN; const int c = panel.progreso.puntuar (pr, bien); panel.actualizarMarcador(); return c; };
@@ -650,6 +724,8 @@ PanelAprender::PanelAprender (Procesador& p)
     botonProblemas.onClick = [this] { if (botonProblemas.getToggleState()) mostrarProblemas(); };
     botonClases.onClick = [this] { if (botonClases.getToggleState()) mostrarClases(); };
     botonCerrar.onClick = [this] { if (alCerrar) alCerrar(); };
+    botonPantalla.onClick = [this] { if (alPantallaCompleta) alPantallaCompleta(); };
+    addAndMakeVisible (botonPantalla);
     botonContrarreloj.onClick = [this] { empezarContrarreloj(); };
     addAndMakeVisible (botonCerrar);
     addAndMakeVisible (botonContrarreloj);
@@ -676,6 +752,7 @@ PanelAprender::PanelAprender (Procesador& p)
 
     vista.setScrollBarsShown (true, false);
     addAndMakeVisible (vista);
+    setWantsKeyboardFocus (true);
     botonProblemas.setToggleState (true, juce::dontSendNotification);
     mostrarProblemas();
     actualizarMarcador();
@@ -691,8 +768,18 @@ PanelAprender::~PanelAprender()
 
 void PanelAprender::visibilityChanged()
 {
-    if (isVisible()) { hilo.empezar (proc.getSampleRate() > 0 ? proc.getSampleRate() : 48000.0); startTimerHz (60); }
-    else { stopTimer(); hilo.stopThread (500); proc.sinte.pararTodo(); }
+    if (isVisible())
+    {
+        hilo.empezar (proc.getSampleRate() > 0 ? proc.getSampleRate() : 48000.0);
+        startTimerHz (60);
+        grabKeyboardFocus();
+    }
+    else
+    {
+        stopTimer(); hilo.stopThread (500); proc.sinte.pararTodo();
+        // Al salir de Aprender vuelve el sonido que tenías antes de que los problemas lo cambiaran
+        if (sonidoCambiado) { proc.ponerAjustes (ajustesPrevios); sonidoCambiado = false; }
+    }
 }
 
 void PanelAprender::actualizarMarcador()
@@ -732,7 +819,7 @@ void PanelAprender::mostrarProblemas()
 void PanelAprender::siguienteProblema()
 {
     auto p = biblioteca.elegirSiguiente (progreso, temaElegido);
-    VistaProblema::Opciones op;
+    auto op = opcionesComunes();
     op.alResultado = [this, p] (bool bien, bool primero)
     {
         if (finContrarreloj > 0 && bien) ++aciertosContrarreloj;
@@ -746,6 +833,47 @@ void PanelAprender::siguienteProblema()
     auto* raw = v.get();
     ponerContenido (std::move (v));
     problemaActual = raw;
+}
+
+VistaProblema::Opciones PanelAprender::opcionesComunes()
+{
+    VistaProblema::Opciones op;
+    op.ponerSonido = [this] (const juce::String& s) { ponerSonido (s); };
+    op.leerRecord = [this] (const juce::String& id) { auto it = progreso.records.find (id); return it == progreso.records.end() ? 0 : it->second; };
+    op.guardarRecord = [this] (const juce::String& id, int bpm) { progreso.records[id] = bpm; progreso.guardar(); };
+    op.alPedirVer = [this] (juce::Rectangle<int> zona, bool arriba) { verEnVista (problemaActual, zona, arriba); };
+    return op;
+}
+
+void PanelAprender::ponerSonido (const juce::String& nombre)
+{
+    const auto estilo = nombre.upToFirstOccurrenceOf (" / ", false, false).trim();
+    const auto sonido = nombre.fromFirstOccurrenceOf (" / ", false, false).trim();
+    for (auto& f : sonidos::deFabrica (estilo))
+        if (f.nombre == sonido)
+        {
+            if (! sonidoCambiado) { ajustesPrevios = proc.leerAjustes(); sonidoCambiado = true; }
+            proc.ponerAjustes (f.ajustes);
+            return;
+        }
+}
+
+void PanelAprender::verEnVista (juce::Component* origen, juce::Rectangle<int> zona, bool arriba)
+{
+    if (origen == nullptr || contenido == nullptr) return;
+    ajustarContenido();
+    const auto r = contenido->getLocalArea (origen, zona);
+    const int alto = vista.getViewHeight();
+    int y = vista.getViewPositionY();
+    if (arriba) y = r.getY() - 10;
+    else if (r.getBottom() > y + alto) y = std::min (r.getY(), r.getBottom() - alto + 12);
+    vista.setViewPosition (0, std::max (0, y));
+}
+
+bool PanelAprender::keyPressed (const juce::KeyPress& k)
+{
+    if (k == juce::KeyPress::returnKey && problemaActual != nullptr) return problemaActual->pulsarSiguiente();
+    return false;
 }
 
 void PanelAprender::mostrarClases()
@@ -810,6 +938,9 @@ void PanelAprender::resized()
     botonProblemas.setBounds (barra.removeFromLeft (110)); barra.removeFromLeft (8);
     botonClases.setBounds (barra.removeFromLeft (90)); barra.removeFromLeft (16);
     botonCerrar.setBounds (barra.removeFromRight (90)); barra.removeFromRight (10);
+    botonPantalla.setBounds (barra.removeFromRight (getWidth() > 1100 ? 160 : 44)); barra.removeFromRight (10);
+    botonPantalla.setButtonText (getWidth() > 1100 ? juce::String ("Pantalla completa") : juce::String::fromUTF8 ("[ ]"));
+    botonPantalla.setTooltip ("Pantalla completa (F11)");
     if (tema.isVisible()) { tema.setBounds (barra.removeFromLeft (230)); barra.removeFromLeft (10); }
     if (botonContrarreloj.isVisible()) { botonContrarreloj.setBounds (barra.removeFromLeft (170)); barra.removeFromLeft (10); }
     marcador.setBounds (barra);

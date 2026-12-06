@@ -43,6 +43,7 @@ struct Progreso
     std::deque<juce::String> recientes;
     int racha = 0, mejorRacha = 0, contrarreloj = 0;
     std::set<juce::String> clasesHechas;
+    std::map<juce::String, int> records;      // mejor tempo (bpm) por problema
     juce::File archivo;
 
     static juce::File porDefecto()
@@ -60,6 +61,8 @@ struct Progreso
             for (auto& p : o->getProperties()) puntos[p.name.toString()] = (int) p.value;
         if (auto* a = v["recientes"].getArray()) for (auto& x : *a) recientes.push_back (x.toString());
         if (auto* a = v["clases"].getArray()) for (auto& x : *a) clasesHechas.insert (x.toString());
+        if (auto* o = v["records"].getDynamicObject())
+            for (auto& p : o->getProperties()) records[p.name.toString()] = (int) p.value;
         racha = (int) v.getProperty ("racha", 0);
         mejorRacha = (int) v.getProperty ("mejorRacha", 0);
         contrarreloj = (int) v.getProperty ("contrarreloj", 0);
@@ -74,6 +77,9 @@ struct Progreso
         juce::Array<juce::var> rec, cl;
         for (auto& r : recientes) rec.add (r);
         for (auto& c : clasesHechas) cl.add (c);
+        auto* rc = new juce::DynamicObject();
+        for (auto& [k, v] : records) rc->setProperty (k, v);
+        o->setProperty ("records", juce::var (rc));
         o->setProperty ("recientes", rec);
         o->setProperty ("clases", cl);
         o->setProperty ("racha", racha);

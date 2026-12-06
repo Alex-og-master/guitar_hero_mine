@@ -160,6 +160,13 @@ Editor::Editor (Procesador& p) : AudioProcessorEditor (&p), proc (p), panelAfina
         addAndMakeVisible (c);
     rellenarSonidos (estadoPlugin.getProperty ("sonido", "").toString());
 
+    botonPantalla.setClickingTogglesState (true);
+    botonPantalla.onClick = [this] { pantallaCompleta (botonPantalla.getToggleState()); };
+    addAndMakeVisible (botonPantalla);
+    setWantsKeyboardFocus (true);
+
+    setResizable (true, true);
+    setResizeLimits (920, 550, 3840, 2160);
     setSize (920, 550);
     startTimerHz (30);
     timerCallback();
@@ -288,6 +295,38 @@ void Editor::confirmar (const juce::String& titulo, const juce::String& texto, c
     }), true);
 }
 
+void Editor::pantallaCompleta (bool si)
+{
+    auto& escritorio = juce::Desktop::getInstance();
+    auto* ventana = getTopLevelComponent();
+    if (si && escritorio.getKioskModeComponent() != ventana)
+    {
+        limitesAntes = ventana->getBounds();
+        // En pantalla completa todo se agranda (zoom) para que se lea bien de lejos, no solo se estira.
+        if (auto* pantalla = escritorio.getDisplays().getDisplayForRect (ventana->getScreenBounds()))
+        {
+            const auto area = pantalla->totalArea.toFloat() * escritorio.getGlobalScaleFactor();
+            escritorio.setGlobalScaleFactor (juce::jlimit (1.0f, 2.5f, juce::jmin (area.getWidth() / 1000.0f, area.getHeight() / 620.0f)));
+        }
+        escritorio.setKioskModeComponent (ventana, false);
+    }
+    if (! si && escritorio.getKioskModeComponent() == ventana)
+    {
+        escritorio.setKioskModeComponent (nullptr, false);
+        escritorio.setGlobalScaleFactor (1.0f);
+        if (! limitesAntes.isEmpty()) ventana->setBounds (limitesAntes);
+    }
+    botonPantalla.setToggleState (escritorio.getKioskModeComponent() == ventana, juce::dontSendNotification);
+    botonPantalla.setButtonText (botonPantalla.getToggleState() ? juce::String::fromUTF8 ("Salir (Esc)") : juce::String ("Pantalla completa"));
+}
+
+bool Editor::keyPressed (const juce::KeyPress& k)
+{
+    if (k == juce::KeyPress::F11Key) { pantallaCompleta (! botonPantalla.getToggleState()); return true; }
+    if (k == juce::KeyPress::escapeKey && botonPantalla.getToggleState()) { pantallaCompleta (false); return true; }
+    return false;
+}
+
 void Editor::mostrarAprender (bool si)
 {
     botonAprender.setToggleState (si, juce::dontSendNotification);
@@ -295,6 +334,7 @@ void Editor::mostrarAprender (bool si)
     {
         panelAprender = std::make_unique<aprender::PanelAprender> (proc);
         panelAprender->alCerrar = [this] { mostrarAprender (false); };
+        panelAprender->alPantallaCompleta = [this] { pantallaCompleta (! botonPantalla.getToggleState()); };
         addChildComponent (*panelAprender);
         resized();
     }
@@ -395,6 +435,8 @@ void Editor::resized()
         barra.removeFromLeft (8);
         botonBorrar.setBounds (barra.removeFromLeft (86));
         barra.removeFromLeft (12);
+        botonPantalla.setBounds (barra.removeFromRight (150));
+        barra.removeFromRight (10);
         modificado.setBounds (barra);
     }
 
@@ -416,7 +458,7 @@ void Editor::resized()
         c.removeFromTop (10);
         medidorEntrada.setBounds (c.removeFromLeft (16));
         c.removeFromLeft (8);
-        colocarPerilla (puerta, c.withSizeKeepingCentre (c.getWidth(), juce::jmin (c.getHeight(), 170)));
+        colocarPerilla (puerta, c.withSizeKeepingCentre (c.getWidth(), juce::jmin (c.getHeight(), c.getWidth() + 40, 250)));
     }
     {   // Canal: tres botones y ganancia
         auto c = cajaCanal.reduced (14, 10); c.removeFromTop (22);
@@ -425,12 +467,12 @@ void Editor::resized()
         const int anchos[] = { w - 6, w - 6, fila.getWidth() - 2 * (w - 6) };
         for (int i = 0; i < 3; ++i) botonesCanal[i].setBounds (fila.removeFromLeft (anchos[i]).reduced (2, 0));
         c.removeFromTop (8);
-        colocarPerilla (ganancia, c.withSizeKeepingCentre (c.getWidth(), juce::jmin (c.getHeight(), 170)));
+        colocarPerilla (ganancia, c.withSizeKeepingCentre (c.getWidth(), juce::jmin (c.getHeight(), c.getWidth() + 40, 250)));
     }
     {   // Tono: tres perillas
         auto c = cajaTono.reduced (10, 10); c.removeFromTop (30);
         const int w = c.getWidth() / 3;
-        auto alto = juce::jmin (c.getHeight(), 150);
+        auto alto = juce::jmin (c.getHeight(), w + 50);
         colocarPerilla (graves, c.removeFromLeft (w).withSizeKeepingCentre (w, alto));
         colocarPerilla (medios, c.removeFromLeft (w).withSizeKeepingCentre (w, alto));
         colocarPerilla (agudos, c.withSizeKeepingCentre (c.getWidth(), alto));
@@ -441,7 +483,7 @@ void Editor::resized()
         c.removeFromTop (10);
         medidorSalida.setBounds (c.removeFromRight (16));
         c.removeFromRight (8);
-        colocarPerilla (volumen, c.withSizeKeepingCentre (c.getWidth(), juce::jmin (c.getHeight(), 170)));
+        colocarPerilla (volumen, c.withSizeKeepingCentre (c.getWidth(), juce::jmin (c.getHeight(), c.getWidth() + 40, 250)));
     }
 }
 

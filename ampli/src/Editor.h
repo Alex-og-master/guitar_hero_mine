@@ -23,6 +23,7 @@ public:
 
     void paint (juce::Graphics&) override;
     void resized() override;
+    bool keyPressed (const juce::KeyPress&) override;
 
 private:
     void timerCallback() override;
@@ -56,6 +57,9 @@ private:
     juce::TextButton botonAprender { "Aprender" };
     std::unique_ptr<aprender::PanelAprender> panelAprender;
     void mostrarAprender (bool);
+    juce::TextButton botonPantalla { "Pantalla completa" };
+    void pantallaCompleta (bool);
+    juce::Rectangle<int> limitesAntes;         // tamaño de la ventana antes de la pantalla completa
     PanelAfinador panelAfinador;
     void mostrarAfinador (bool);
 
